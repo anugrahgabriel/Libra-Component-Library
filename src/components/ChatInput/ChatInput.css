@@ -1,0 +1,94 @@
+.chat-input-container {
+  display: flex;
+  align-items: flex-end;
+  background: var(--surface-color);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 8px 12px;
+  gap: 8px;
+  transition: var(--transition-fast);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+}
+
+.chat-input-container:focus-within {
+  border-color: rgba(250, 250, 250, 0.2);
+  box-shadow: 0 0 20px rgba(2, 104, 224, 0.1), var(--shadow-lg);
+}
+
+.textarea-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 8px 4px;
+}
+
+textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 15px;
+  resize: none;
+  max-height: 200px;
+  line-height: 1.5;
+  padding: 0;
+  margin: 0;
+}
+
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.input-action-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.input-action-btn:hover {
+  background: rgba(250, 250, 250, 0.05);
+  color: var(--text-primary);
+}
+
+.send-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: not-allowed;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.send-btn.active {
+  background: var(--accent-color);
+  color: white;
+  cursor: pointer;
+  transform: scale(1.05);
+}
+
+.send-btn.active:hover {
+  transform: scale(1.1);
+  filter: brightness(1.1);
+}
+
+.chat-input-actions-left, .chat-input-actions-right {
+  display: flex;
+  align-items: center;
+}

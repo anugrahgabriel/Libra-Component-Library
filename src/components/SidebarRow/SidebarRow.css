@@ -1,0 +1,122 @@
+/* SidebarRow.css */
+
+.sidebar-row-root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 2px 4px 2px 4px;
+  gap: 6px;
+  width: 100%; /* Fill container so hover bg never clips */
+  height: 30px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: visible; /* Removed hidden — was clipping hover background */
+  position: relative;
+  background: transparent;
+  outline: 0.8px solid transparent;
+  outline-offset: -0.8px;
+}
+
+/* state=isHovered */
+.sidebar-row-root:hover {
+  background: var(--surface-secondary);
+}
+
+/* state=isSelected */
+.sidebar-row-root.is-selected {
+  background: var(--surface-tertiary);
+}
+
+/* state=isMinimised */
+.sidebar-row-root.is-minimised {
+  width: 30px;
+  height: 30px;
+  justify-content: center;
+  padding: 0 5px; /* Center the 20px icon in 30px width */
+}
+
+.sidebar-row-inner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  height: 12px; /* h-3 from spec */
+  gap: 8px;     /* Increased gap exactly as requested */
+  width: 100%;
+}
+
+.sidebar-row-icon-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 20px;
+  height: 30px; /* Centered height */
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.sidebar-row-label {
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  display: block; /* Required for ellipsis */
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+  flex: 1;
+}
+
+.sidebar-row-more-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--text-faint);
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.sidebar-row-root:hover .sidebar-row-more-btn {
+  opacity: 1;
+}
+
+.sidebar-row-more-btn:hover {
+  color: var(--text-tertiary);
+}
+
+.sidebar-row-root.is-selected .sidebar-row-label,
+.sidebar-row-root.is-selected .sidebar-row-icon-box {
+  color: var(--text-tertiary);
+}
+
+/* Light Mode Overrides */
+body.is-light-mode .sidebar-row-label,
+body.is-light-mode .sidebar-row-icon-box {
+  color: var(--text-tertiary);
+}
+
+body.is-light-mode .sidebar-row-root:hover {
+  background: rgba(255, 233, 221, 0.6); /* var(--red-50) at 60% opacity */
+}
+
+body.is-light-mode .sidebar-row-root.is-selected {
+  background: var(--red-50); /* Updated to lighter peach/cream background */
+}
+
+body.is-light-mode .sidebar-row-root.is-selected .sidebar-row-label,
+body.is-light-mode .sidebar-row-root.is-selected .sidebar-row-icon-box {
+  color: var(--orange-800); /* Deep rust text/icon for high contrast on var(--orange-100) */
+}
+
+body.is-light-mode .sidebar-row-more-btn {
+  color: var(--text-muted);
+}

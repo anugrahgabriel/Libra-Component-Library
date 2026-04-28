@@ -1,0 +1,560 @@
+/* AppAttribution.css - Primitives for AI Reasoning */
+
+.reasoning-container-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  width: 100%;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+/* Unified Header Box - Shared by all thinking/sub-step headers */
+.reasoning-header-box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 32px;
+  cursor: pointer;
+  user-select: none;
+  width: 100%;
+  padding: 0 12px 0 4px; /* More decresed left gap by 4px from 8px, total 4px */
+  border-radius: 18px;
+  background: transparent; /* Ensure no unintentional box appears */
+  transition: background 0.2s ease;
+  box-sizing: border-box;
+}
+
+@keyframes substep-minimize {
+  0% { opacity: 1; max-height: 200px; transform: scaleY(1); }
+  100% { opacity: 0; max-height: 0; transform: scaleY(0.95); margin: 0; padding: 0; pointer-events: none; }
+}
+
+.substep-minimizing {
+  animation: substep-minimize 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  overflow: hidden;
+}
+
+/* Thinking Header Primitives */
+.thinking-header-root {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.thinking-icon-themed-container {
+  width: 27px; /* Decresed by 1px from 28px */
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E86103;
+  border: 0.4px solid #8C6D53;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.label-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  min-width: 80px; /* Prevent jitter when dots cycle */
+}
+
+.thinking-label-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  
+  /* Moving gradient shimmer - only active when processing */
+  background: linear-gradient(
+    90deg,
+    #8C8C8C 0%,
+    #8C8C8C 20%,
+    #CFCFCF 50%,
+    #8C8C8C 80%,
+    #8C8C8C 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-position: 100% center;
+}
+
+.thinking-header-root.active .thinking-label-text {
+  animation: shimmer-sweep 2.2s ease-in-out infinite;
+}
+
+/* Reset for done state to ensure solid color if needed, 
+   though transparent fill + gradient is usually fine if background-position is static */
+.thinking-header-root:not(.active) .thinking-label-text {
+  background: none;
+  -webkit-text-fill-color: #8C8C8C;
+}
+
+@keyframes shimmer-sweep {
+  0%   { background-position: 100% center; }
+  100% { background-position: -100% center; }
+}
+
+.trailing-dots-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8C8C8C;
+  display: inline-block;
+  width: 12px;
+}
+
+.thinking-chevron-wrapper {
+  margin-left: auto;
+  margin-right: -4px; /* push further right */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thinking-chevron {
+  color: #525252;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.thinking-chevron.down {
+  transform: rotate(180deg);
+}
+
+/* Constellation SVG - Looping Physics */
+.constellation-svg {
+  color: #71717a;
+  overflow: visible;
+}
+
+.constellation-dot {
+  fill: #fafafa;
+}
+
+.constellation-line {
+  stroke: #71717a;
+}
+
+/* Infinite Drawing Loop for 'ing' states */
+.is-animating .constellation-line {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  animation: constellation-loop 2s infinite ease-in-out;
+}
+
+/* Static finished state */
+.is-done .constellation-line {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 0;
+}
+
+@keyframes constellation-loop {
+  0% { stroke-dashoffset: 20; }
+  50% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -20; }
+}
+
+/* Muted pulsing for the entire label area while active */
+.thinking-header-root.active .label-wrapper {
+  animation: pulse-op 2s infinite ease-in-out;
+}
+
+@keyframes pulse-op {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.thinking-elapsed {
+  margin-left: auto;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8C8C8C;
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+}
+
+/* Stop Action Text - Modeled after connector-action-btn */
+.stop-action-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #7A736F; /* Grey 500 */
+  cursor: pointer;
+  margin-left: auto;
+  opacity: 1;
+  animation: stop-reveal 0.2s ease forwards;
+}
+
+@keyframes stop-reveal {
+  0% { transform: translateX(4px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.reasoning-header-box:hover .stop-action-text {
+  color: #B8B2AE; /* Grey 300 */
+}
+
+body.is-light-mode .stop-action-text {
+  color: #9A938F; /* Grey 400 */
+}
+
+body.is-light-mode .reasoning-header-box:hover .stop-action-text {
+  color: #5C5652; /* Grey 600 */
+}
+
+/* ThoughtDone — Collapsed end state root */
+.thought-done-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 6px 0 0 0;
+}
+
+/* hide the redundant .thought-done-root class — merged into thinking-sub-step-root */
+
+.thought-done-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8C8C8C;
+  letter-spacing: -0.01em;
+}
+
+.thought-done-arrow {
+  display: flex;
+  align-items: center;
+  color: #8C8C8C;
+  opacity: 0;
+  margin-left: auto;
+  margin-right: -4px; /* push further right */
+  transform: translateX(-4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.thought-done-arrow.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.thought-done-arrow.rotated svg {
+  transform: rotate(90deg);
+  transition: transform 0.2s ease;
+}
+
+.thought-done-inner {
+  padding: 8px 4px 4px 24px;
+}
+
+/* ThinkingSubStep — sub-state rows inside Thinking orchestration */
+.thinking-sub-step-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 2px 0 0 0; /* Reduced top padding from 6px to 2px */
+}
+
+.sub-step-header-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.sub-step-label-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8C8C8C;
+  letter-spacing: -0.01em;
+}
+
+/* Base header box with hover state - used for both top state and sub states */
+.reasoning-header-box:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.sub-steps-rail > div {
+  animation: substep-enter 0.25s ease forwards;
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.sub-step-items-list > * {
+  animation: card-enter 0.3s ease forwards;
+}
+
+.collapsible-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, margin-top 0.3s ease;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: 0;
+}
+
+.collapsible-wrapper.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 8px;
+}
+
+.collapsible-inner {
+  min-height: 0;
+}
+
+.sub-step-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 0px; /* Removed left gap as not in interaction layout */
+}
+
+.thinking-sub-step-root .reasoning-stream-block {
+  margin-top: 0; /* managed by wrapper */
+}
+
+.sub-step-items-list > * {
+  animation: card-enter 0.3s ease forwards;
+}
+
+/* Sub-step icon — sequential line draw from hub, looping */
+@keyframes sub-line-draw-loop {
+  0%   { stroke-dashoffset: 20; }
+  35%  { stroke-dashoffset: 0; }
+  80%  { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 20; }
+}
+
+.sub-icon-line {
+  animation: sub-line-draw-loop 3s infinite ease-in-out;
+}
+
+/* Sub-step dots — appear slightly after their line */
+@keyframes sub-dot-appear {
+  0%, 20% { opacity: 0; transform: scale(0); }
+  40%, 80% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0); }
+}
+
+.sub-icon-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sub-dot-appear 3s infinite ease-in-out;
+}
+
+/* Word-by-word flow animation */
+@keyframes word-flow-in {
+  from { opacity: 0; transform: translateX(-3px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.word-flow-token {
+  display: inline;
+  opacity: 0;
+  animation: word-flow-in 0.2s ease forwards;
+}
+
+/* Sub-step container entrance */
+@keyframes substep-enter {
+  0% { 
+    opacity: 0; 
+    transform: translateY(6px);
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0);
+  }
+}
+
+/* ReasoningStream — scrollable AI monologue block */
+.reasoning-stream-block {
+  height: 150px;
+  overflow-y: auto;
+  padding-right: 0px;
+  margin-top: 8px;
+  
+  /* Fade out edges for better contrast during scroll - tightened to 4% to avoid clipping text */
+  mask-image: linear-gradient(to bottom, transparent 0%, black 4%, black 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 4%, black 96%, transparent 100%);
+  scrollbar-width: none; /* Hide scrollbar for ultra-clean look */
+}
+
+.reasoning-stream-block::-webkit-scrollbar {
+  display: none;
+}
+
+.reasoning-stream-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8C8C8C;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+/* Structured content inside reasoning block */
+.rs-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+
+.rs-heading {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #a0a0a0;
+  letter-spacing: 0em;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
+.rs-content > .rs-heading:first-child {
+  margin-top: 0;
+}
+
+.rs-para {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #8C8C8C; /* Next Lighter Shade */
+  line-height: 1.45; /* Decreased line-height */
+  letter-spacing: 0em;
+}
+
+.rs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rs-list-item {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.rs-list-marker {
+  flex-shrink: 0;
+  color: #8C8C8C; /* Standardized lighter token */
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45; /* Matched line-height */
+  min-width: 16px;
+  text-align: right;
+}
+
+.rs-list-dot {
+  flex-shrink: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #8C8C8C; /* Standardized lighter token */
+  margin-top: 8px;
+}
+
+.rs-list-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #8C8C8C; /* Next Lighter Shade */
+  line-height: 1.45; /* Decreased line-height */
+  letter-spacing: 0em;
+}
+
+/* Sub-steps vertical rail — container layout */
+.sub-steps-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-left: 0px; /* Removed left gap as not in interaction layout */
+}
+
+/* ProcessingChip Primitives */
+.processing-chip-root {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 4px;
+  gap: 8px;
+  height: 29px;
+  background: #171717; /* Swapped to lighter dark tone */
+  border-radius: 18px; /* Standardized to 12px */
+  border: 0.8px solid transparent; /* Placeholder for light mode token */
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: fit-content;
+}
+
+.processing-chip-favicon {
+  width: 17px;
+  height: 17px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.processing-chip-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: #7A736F; /* Grey 500 */
+  white-space: nowrap;
+}
+
+/* Light Mode Overrides for Processing Chips and Reasoning Section */
+body.is-light-mode .processing-chip-root {
+  background: #F5F5F5; /* Grey 25 - Swapped */
+  border-color: #D9D5D2; /* Light Gray Token Border */
+}
+
+body.is-light-mode .processing-chip-label {
+  color: #5C5652; /* Grey 600 */
+}
+
+body.is-light-mode .thinking-label-text {
+  background: linear-gradient(
+    90deg,
+    #5C5652 0%,
+    #5C5652 20%,
+    #9A938F 50%,
+    #5C5652 80%,
+    #5C5652 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text !important;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.is-light-mode .thinking-header-root:not(.active) .thinking-label-text {
+  -webkit-text-fill-color: #7A736F;
+}
+
+body.is-light-mode .trailing-dots-text,
+body.is-light-mode .sub-step-label-text,
+body.is-light-mode .thinking-elapsed,
+body.is-light-mode .thought-done-text {
+  color: #7A736F; /* Grey 500 */
+}
+
+body.is-light-mode .reasoning-header-box:hover {
+  background: rgba(0, 0, 0, 0.03);
+}

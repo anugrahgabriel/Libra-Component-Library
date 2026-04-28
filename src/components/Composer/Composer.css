@@ -1,0 +1,385 @@
+.composer-ultimate-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.composer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  gap: 0; /* Set to 0 per request */
+  width: 100%;
+  max-width: 684px; /* Final spec: 684px */
+  min-height: 111px;
+  background: #23211F; /* Grey 750 */
+  border: 1px solid #2E2A28; /* Grey 700 */
+  box-shadow: 0px 0px 0px 0px rgba(184, 76, 3, 0); 
+  border-radius: 24px;
+  box-sizing: border-box;
+  position: relative;
+  transition: all 0.2s ease;
+  overflow: visible;
+  z-index: 10; /* Ensure on top of banner */
+  margin-bottom: 0; /* Stabilized for absolute banner */
+}
+
+.composer-container.embedded-variant {
+  background: transparent;
+  border: none;
+  width: 100%;
+}
+
+.composer-container.highlighted,
+.composer-container:focus-within {
+  border: 2px solid #EF6F2B; /* Refined to 2px */
+  box-shadow: 0px 0px 2px rgba(25, 24, 23, 0.94), 
+              0px 8px 24px rgba(239, 111, 43, 0.12), 
+              inset 0px 2px 10px rgba(255, 255, 255, 0.05);
+}
+
+
+
+/* Integrations Banner Light Mode Refined */
+.integrations-banner {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end; /* Align all items to the bottom/text baseline */
+  padding: 32px 14px 12px; /* Top padding for overlap */
+  width: 100%; /* Match composer exactly */
+  box-sizing: border-box;
+  background: rgba(184, 76, 3, 0.08); /* Fallback */
+  border-radius: 0px 0px 24px 24px;
+  z-index: 5; 
+  position: relative;
+}
+
+.composer-input-attachment-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  width: 100%;
+  flex-grow: 1;
+}
+
+.composer-attachments-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 12px 12px 3px;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.composer-input-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 14px 11px 15px;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  flex-grow: 1;
+}
+
+.composer-input {
+  width: 100%;
+  min-height: 24px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #D0CBC8; /* Grey 200 */
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+}
+
+.composer-input::placeholder {
+  color: #5C5652; /* Grey 600 - Next darker */
+}
+
+.composer-controls {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 12px;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.controls-inner {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  width: 100%;
+}
+
+.controls-left-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.action-tools-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+}
+
+.action-icon-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  color: #9A938F; /* Next lighter token (Grey 400) */
+}
+
+.action-icon-btn:hover,
+.action-icon-btn.active {
+  background: #2E2A28; /* Grey 700 - Unified industrial active/hover state */
+}
+
+.controls-divider {
+  width: 0px;
+  height: 14px;
+  border: 0.8px solid #2E2A28; /* Grey 700 - Lighter for dark mode visibility */
+  margin: 0 6px;
+}
+
+.model-menu-wrapper {
+  position: relative;
+}
+
+.model-menu-trigger {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 5px 8px;
+  gap: 4px;
+  height: 28px;
+  background: transparent;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  box-sizing: border-box;
+}
+
+.model-menu-trigger.active {
+  background: #2E2A28; /* Grey 700 */
+}
+
+.model-menu-trigger:hover {
+  background: rgba(44, 43, 43, 0.5);
+}
+
+.model-menu-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 18px;
+  color: #7A736F; /* Grey 500 */
+}
+
+.composer-model-popover {
+  position: absolute;
+  left: 0; /* Aligned to left edge of trigger button */
+  bottom: calc(100% + 12px);
+  z-index: 50;
+  animation: popover-reveal 0.15s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+.composer-settings-popover {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 12px);
+  z-index: 50;
+  animation: popover-appear 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.composer-mentions-popover {
+  position: absolute;
+  left: 14px;
+  bottom: calc(100% - 12px); 
+  z-index: 60;
+  animation: popover-appear 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes popover-appear {
+  0% { 
+    transform: translateY(8px); 
+    opacity: 0; 
+  }
+  100% { 
+    transform: translateY(0); 
+    opacity: 1; 
+  }
+}
+
+.controls-right-group {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+.mic-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.mic-btn-wrapper:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.send-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  background: #521E01;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.send-btn-wrapper.active {
+  background: #E86103;
+}
+
+.ghost-text-mirror {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: transparent !important; /* Ensure user text in mirror is always invisible */
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: left;
+  padding: 0; /* Align with composer-input */
+}
+
+.ghost-suggestion {
+  color: #5C5652; /* Grey 600 */
+  opacity: 1;
+}
+
+body.is-light-mode .ghost-suggestion {
+  color: #B8B2AE;
+}
+
+/* Light Mode Overrides */
+body.is-light-mode .composer-container {
+  background: #F5F5F5;
+  border: 1px solid #D9D5D2; /* Grey 150 */
+  box-shadow: 0px 5px 10px rgba(231, 198, 183, 0.3); /* Prominent industrial shadow */
+}
+
+body.is-light-mode .composer-container.highlighted,
+body.is-light-mode .composer-container:focus-within {
+  border: 2px solid #EF6F2B;
+  box-shadow: 0px 0px 2px rgba(238, 238, 238, 0.94), 
+              0px 5px 10px rgba(231, 198, 183, 0.5), 
+              inset 0px 2px 10px rgba(255, 255, 255, 0.6);
+}
+
+body.is-light-mode .composer-input {
+  color: #161515;
+}
+
+body.is-light-mode .composer-input::placeholder {
+  color: #B8B2AE;
+}
+
+body.is-light-mode .action-icon-btn svg,
+body.is-light-mode .action-icon-btn {
+  color: #2E2A28; /* Next darker token (Grey 700) */
+}
+
+body.is-light-mode .action-icon-btn:hover,
+body.is-light-mode .action-icon-btn.active {
+  background: #EFEDEC; /* Grey 50 */
+}
+
+/* Specific subtle active state to match Model Selector trigger */
+body.is-light-mode .action-icon-btn.active {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+body.is-light-mode .controls-divider {
+  border-color: #D9D5D2; /* Grey 150 - Darker for light mode visibility */
+}
+
+body.is-light-mode .model-menu-label {
+  color: #9A938F;
+}
+
+body.is-light-mode .model-menu-trigger:hover {
+  background: #EFEDEC; /* Grey 50 */
+}
+
+body.is-light-mode .model-menu-trigger.active {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+body.is-light-mode .mic-btn-wrapper {
+  color: #A4A4A4;
+}
+
+body.is-light-mode .mic-btn-wrapper:hover {
+  background: #EFEDEC; /* Grey 50 */
+}
+
+body.is-light-mode .send-btn-wrapper {
+  background: #F7E0D6;
+  color: #B84C03;
+}
+
+body.is-light-mode .send-btn-wrapper.active {
+  background: #EF6F2B;
+  border: 1px solid #E7C6B7;
+  box-shadow: inset 0px 1px 0px rgba(255, 255, 255, 0.25), 0px 1px 2px rgba(0, 0, 0, 0.08);
+}

@@ -1,0 +1,208 @@
+/* RecentBlock.css - Industrial, Self-Contained Component */
+
+.recent-block-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between; /* Ensures date/settings always flush right */
+  padding: 6px;
+  gap: 0px; /* removed gap so space-between controls spacing */
+  width: 289px;
+  height: 50px;
+  border-radius: 18px;
+  box-sizing: border-box;
+  transition: background 0.2s ease;
+  cursor: pointer;
+  background: transparent;
+}
+
+.recent-block-item:hover {
+  background: rgba(250, 250, 250, 0.03);
+}
+
+body.is-light-mode .recent-block-item:hover {
+  background: rgba(15, 15, 16, 0.03);
+}
+
+/* Left section: icon + text */
+.recent-block-about {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0; /* allows text-overflow to work */
+  min-height: 30px;
+  height: auto;
+}
+
+/* Icon frame — self-contained sizing (Decreased by 4px) */
+.recent-icon-frame {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* Brand Backgrounds + tinted icon colors — Dark mode (V2 Primitives) */
+.meet-bg,
+.calendar-bg { background: rgba(1, 51, 67, 0.5); color: var(--cerulean-400); } /* Cerulean 800 50% Opacity / Cerulean 400 */
+.slack-bg    { background: var(--red-800); color: var(--flamingo-300); } /* Flamingo 800 / 200 */
+.doc-bg      { background: rgba(0, 43, 102, 0.5); color: var(--blue-300); } /* Blue 800 50% Opacity */
+
+/* Light mode: V2 Primitives (Lightest BG / Strong Icon) */
+body.is-light-mode .meet-bg,
+body.is-light-mode .calendar-bg { background: var(--cerulean-100); color: var(--cerulean-500); } /* Cerulean 50 / 500 */
+body.is-light-mode .slack-bg    { background: var(--red-100); color: var(--flamingo-700); } /* Flamingo 50 / 500 */
+body.is-light-mode .doc-bg      { background: var(--blue-100); color: var(--blue-500); } /* Blue 50 / 500 */
+
+/* Text details */
+.recent-detail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px; /* Tightened gap */
+  flex: 1;
+  min-width: 0;
+  /* Removed fixed height to prevent clipping */
+}
+
+.recent-title {
+  width: 100%;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 15px; /* Reduced for 30px unit sync */
+  color: var(--text-tertiary);
+  position: relative;
+  /* top lift removed to maintain vertical centering logic */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.is-light-mode .recent-title {
+  color: var(--text-primary);
+}
+
+.recent-desc {
+  width: 100%;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 13px; /* Reduced for 30px unit sync */
+  color: var(--text-faint); /* Grey 600 (Next darker for dark mode) */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.is-light-mode .recent-desc {
+  color: var(--text-muted); /* Grey 500 (Lighter for light mode) */
+}
+
+.recent-link-text {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Category-aware Link Colors (Dark Mode) */
+.type-meet .recent-link-text,
+.type-calendar .recent-link-text { color: var(--cerulean-400); } /* Cerulean 400 */
+.type-slack .recent-link-text    { color: var(--flamingo-300); } /* Flamingo 200 */
+.type-doc .recent-link-text      { color: var(--blue-300); } /* Blue 200/400 sync */
+
+/* Category-aware Link Colors (Light Mode) */
+body.is-light-mode .type-meet .recent-link-text,
+body.is-light-mode .type-calendar .recent-link-text { color: var(--cerulean-500); } /* Cerulean 500 */
+body.is-light-mode .type-slack .recent-link-text    { color: var(--flamingo-700); } /* Flamingo 500 */
+body.is-light-mode .type-doc .recent-link-text      { color: var(--blue-500); } /* Blue 500 */
+
+/* Right section: date or settings icon — always flush right */
+.recent-date-area {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  flex-shrink: 0;
+  width: 60px; /* Increased to provide gap from text */
+  height: 34px;
+  padding-right: 2px;
+  margin-left: 12px; /* Fixed gap between text block and timestamp */
+}
+
+.recent-date-text {
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 12px; /* Increased by 2px */
+  line-height: 16px;
+  color: var(--text-muted); /* Next lighter: Grey 500 */
+  text-align: right;
+  white-space: nowrap;
+}
+
+body.is-light-mode .recent-date-text {
+  color: var(--text-tertiary); /* Next darker: Grey 600 */
+}
+
+.recent-settings-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+}
+
+body.is-light-mode .recent-settings-icon {
+  color: var(--text-faint);
+}
+
+@keyframes settings-reveal {
+  from { opacity: 0; transform: scale(0.8) rotate(-20deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* ── Group Layout ── */
+.recent-group-root {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 289px;
+}
+
+.recent-group-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px 0px 0px 6px;
+  width: 289px;
+  height: 26px;
+}
+
+.recent-group-label {
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
+}
+
+body.is-light-mode .recent-group-label {
+  color: var(--text-faint);
+}
+
+.recent-group-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 289px;
+}

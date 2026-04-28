@@ -1,0 +1,145 @@
+/* HomeSuggestionCard.css - Industrial Mosaic Design */
+
+.home-suggestion-card-root {
+  width: 384px; /* Increased by 4px */
+  min-height: 100px; /* Increased by 4px */
+  padding: 18px 20px;
+  background: var(--surface-primary); /* Slightly lighter bg */
+  border: 1px solid var(--border-faint);
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  overflow: hidden;
+  display: flex;
+  box-sizing: border-box;
+}
+
+.home-suggestion-card-root:hover {
+  border-color: var(--border-subtle); /* Slightly darker hover border than previous var(--border-subtle) */
+  background: var(--surface-secondary);
+  transform: translateY(-2px);
+}
+
+.suggestion-card-main {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+}
+
+.suggestion-card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.suggestion-card-title {
+  margin: 0;
+  color: var(--text-tertiary); /* Slightly darker title text */
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.suggestion-card-subtitle {
+  margin: 0;
+  color: var(--text-faint);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Logo Mosaic Orchestration */
+.suggestion-card-visual {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.suggestion-card-image-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.suggestion-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(15, 15, 16, 0.25)); /* Reduced opacity from 0.4 to 0.25 */
+}
+
+.logo-mosaic-container {
+  position: relative;
+  width: 44px;
+  height: 44px;
+}
+
+.mosaic-item {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(15, 15, 16, 0.5);
+  border: 1px solid var(--border-faint);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pos-0 { top: 0; left: 0; z-index: 3; }
+.pos-1 { top: 4px; left: 18px; z-index: 2; transform: scale(1.1); }
+.pos-2 { top: 22px; left: 10px; z-index: 1; }
+
+.home-suggestion-card-root:hover .mosaic-item {
+  transform: scale(1.1) rotate(4deg);
+}
+
+.home-suggestion-card-root:hover .pos-1 {
+  transform: scale(1.2) rotate(-4deg);
+}
+
+/* Source Logo Styles */
+.source-logo-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.source-logo-char {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  color: rgba(250, 250, 250, 0.7);
+  mix-blend-mode: exhaustion; /* Subtle overlay effect */
+}
+
+.type-notion .source-logo-char { color: var(--text-faint); }
+
+/* Hover Arrow */
+.suggestion-card-hover-indicator {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform: translate(-4px, 4px);
+}
+
+.home-suggestion-card-root:hover .suggestion-card-hover-indicator {
+  opacity: 1;
+  transform: translate(0, 0);
+}

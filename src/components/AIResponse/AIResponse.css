@@ -1,0 +1,334 @@
+/* Main AI Interaction Section Layout (Direct match to latest HTML spec) */
+.ai-interaction-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px 0px 1px;
+  width: 684px; /* Synchronized with Composer width */
+  height: auto;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.response-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 10px 10px 28px 8px; /* Matching pl-2 pr-2.5 pt-2.5 pb-7 (8, 10, 10, 28) */
+  gap: 20px;
+  width: 100%;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+/* User Message and Bubble logic is now handled in ConversationMessage components */
+
+.user-action-btn-styled {
+  width: 20px;
+  height: 20px;
+  padding: 6px;
+  border-radius: 6px;
+  outline: 0.60px solid var(--surface-interactive-hover); /* outline-zinc-500? Actually looking at the HTML spec */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* AI Response */
+.ai-response-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px; /* gap-2 */
+  width: 100%;
+  align-self: stretch;
+}
+
+.ai-content-block-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.attribution-strip {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 6px 6px 6px 4px; /* pl-1 pr-1.5 py-1.5 */
+  width: 100%;
+}
+
+.attribution-text-zinc {
+  flex: 1;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--text-tertiary); /* text-zinc-400 */
+  font-weight: 400;
+}
+
+.response-text-strip {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 6px 6px 16px 4px; /* pl-1 pr-1.5 pt-1.5 pb-4 */
+  gap: 6px;
+  width: 100%;
+}
+
+.response-text-zinc,
+.ai-text-para-p {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--text-secondary); /* Industrial Stone Gray */
+  font-weight: 400;
+  margin: 0;
+}
+
+/* AI Action Dots/Icons */
+.ai-actions-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 2px 6px 0px 4px; /* pl-1 pr-1.5 */
+  gap: 8px; /* gap-2 */
+  width: 100%;
+  border-radius: 8px;
+}
+
+.ai-action-icon-box {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Shimmer Override */
+.response-shimmer {
+  width: 100%;
+  height: 36px; /* h-9 */
+  align-self: stretch;
+  background: linear-gradient(0deg, var(--surface-secondary) 26.67%, rgba(24, 24, 27, 0) 90.28%); /* from-neutral-900 */
+}
+
+/* Composer / Footer Container */
+.composer-footer-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  align-self: stretch;
+}
+
+.interaction-composer-root {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  background: var(--surface-tertiary); /* Grey 750 */
+  border-radius: 24px;
+  border: 1px solid var(--border-subtle); /* Grey 700 */
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.interaction-composer-root.highlighted {
+  border: 2px solid var(--orange-400);
+  box-shadow: 0px 0px 2px rgba(24, 24, 27, 0.94), 
+              0px 8px 24px rgba(243, 111, 31, 0.12), 
+              inset 0px 2px 10px rgba(250, 250, 250, 0.05);
+}
+
+body.is-light-mode .interaction-composer-root {
+  background: var(--surface-primary); /* Grey 25 */
+  border: 1px solid var(--border-subtle); /* Grey 150 */
+  box-shadow: none;
+}
+
+body.is-light-mode .interaction-composer-root.highlighted,
+body.is-light-mode .interaction-composer-root:focus-within {
+  border: 2px solid var(--orange-400);
+  box-shadow: 0px 0px 2px rgba(250, 250, 250, 0.94), 
+              0px 5px 10px rgba(255, 210, 184, 0.5), 
+              inset 0px 2px 10px rgba(250, 250, 250, 0.6);
+}
+
+.interaction-composer-input-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 14px 10px; /* px-3.5 pt-3.5 pb-2.5 */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.interaction-composer-controls-strip {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 12px; /* p-3 */
+  gap: 10px; /* gap-2.5 */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mock-input-text {
+  flex: 1;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-muted); /* text-stone-500 */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+/* List Components (Industrial Specs) */
+.response-ordered-list {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0px 0px 0px 12px;
+  position: relative;
+  width: 100%;
+  height: 34px;
+  box-sizing: border-box;
+}
+
+.ordered-number-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 4px 0px;
+  gap: 10px;
+  width: 16px;
+  height: 34px;
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+  box-sizing: border-box;
+}
+
+.ordered-number {
+  width: 14px;
+  height: 26px;
+  font-family: 'Roboto', 'Inter', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 26px;
+  display: flex;
+  align-items: center;
+  color: var(--text-secondary); /* Standardized color */
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.ordered-content-text-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 4px 6px 4px 4px;
+  width: 100%;
+  height: 34px;
+  flex: none;
+  order: 1;
+  flex-grow: 1;
+  box-sizing: border-box;
+}
+
+.response-unordered-list {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0px 0px 0px 12px;
+  position: relative;
+  width: 100%;
+  height: 34px;
+  box-sizing: border-box;
+}
+
+.unordered-dot-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 6px 0px;
+  gap: 10px;
+  width: 10px;
+  height: 34px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  box-sizing: border-box;
+}
+
+.list-dot {
+  width: 4px; 
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--surface-interactive-hover); /* Standardized color */
+  margin-top: 9px; /* Nudged up by 2px from 11px per request */
+}
+
+.unordered-content-text-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 4px 6px 4px 10px;
+  width: 100%;
+  height: 34px;
+  flex: none;
+  order: 1;
+  flex-grow: 1;
+  box-sizing: border-box;
+}
+
+.list-item-text {
+  width: 100%;
+  height: 26px;
+  font-family: 'Roboto', 'Inter', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 26px;
+  display: flex;
+  align-items: center;
+  color: var(--text-secondary); /* Standardized color */
+  flex: none;
+  order: 0;
+  flex-grow: 1;
+}
+
+/* Light Mode Overrides - Next Dark Token (var(--grey-700)) Implementation */
+body.is-light-mode .response-text-zinc,
+body.is-light-mode .ai-text-para-p,
+body.is-light-mode .list-item-text,
+body.is-light-mode .ordered-number {
+  color: var(--text-secondary); /* Next Dark Token (Grey 700) */
+}
+
+body.is-light-mode .list-dot {
+  background-color: var(--surface-interactive-pressed); /* Next Dark Token (Grey 700) */
+}
+
+body.is-light-mode .attribution-text-zinc {
+  color: var(--text-muted); /* Grey 500 */
+}

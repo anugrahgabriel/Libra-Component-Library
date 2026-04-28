@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap');
+
+/* --- PRIMITIVE TOKENS --- */
+:root {
+  --white: #FAFAFA;
+  --black: #0F0F10;
+
+  --grey-25: #FAFAFA;
+  --grey-50: #F4F4F5;
+  --grey-100: #E4E4E7;
+  --grey-200: #E4E4E7;
+  --grey-300: #D4D4D8;
+  --grey-400: #A1A1AA;
+  --grey-500: #71717A;
+  --grey-600: #52525B;
+  --grey-700: #3F3F46;
+  --grey-800: #27272A;
+  --grey-900: #18181B;
+
+
+  --orange-25: #FFF5EF;
+  --orange-50: #FFE9DD;
+  --orange-100: #FFD2B8;
+  --orange-200: #FFB07A;
+  --orange-300: #FF8C47;
+  --orange-400: #F36F1F;
+  --orange-500: #FF8C47;
+  --orange-600: #C24F02;
+  --orange-700: #9A3E02;
+  --orange-800: #6E2C01;
+
+  --blue-25: #F0F6FF;
+  --blue-50: #E0EDFF;
+  --blue-100: #BDD7FF;
+  --blue-200: #8DB8FF;
+  --blue-300: #5A96FF;
+  --blue-400: #3A7FFF;
+  --blue-500: #0268E0;
+  --blue-600: #0152B4;
+  --blue-700: #013E8A;
+  --blue-800: #002B66;
+
+  --flamingo-25: #FFF1F5;
+  --flamingo-50: #FFE4EC;
+  --flamingo-100: #FFC9D9;
+  --flamingo-200: #FF9FBD;
+  --flamingo-300: #FF73A3;
+  --flamingo-400: #FF4D91;
+  --flamingo-500: #F43F8C;
+  --flamingo-600: #DB2777;
+  --flamingo-700: #BE185D;
+  --flamingo-800: #831843;
+
+  --cerulean-25: #ECFAFF;
+  --cerulean-50: #D6F4FF;
+  --cerulean-100: #AEE9F7;
+  --cerulean-200: #6FD5EA;
+  --cerulean-300: #2FC1DC;
+  --cerulean-400: #0297BE;
+  --cerulean-500: #037797;
+  --cerulean-600: #025F79;
+  --cerulean-700: #01485C;
+  --cerulean-800: #013343;
+
+  --emerald-25: #ECFDF5;
+  --emerald-50: #D1FAE5;
+  --emerald-100: #A7F3D0;
+  --emerald-200: #6EE7B7;
+  --emerald-300: #34D399;
+  --emerald-400: #10B981;
+  --emerald-500: #059F68;
+  --emerald-600: #047857;
+  --emerald-700: #065F46;
+  --emerald-800: #064E3B;
+
+  --purple-25: #F5F3FF;
+  --purple-50: #EDE9FE;
+  --purple-100: #DDD6FE;
+  --purple-200: #C4B5FD;
+  --purple-300: #A78BFA;
+  --purple-400: #8B5CF6;
+  --purple-500: #7C3AED;
+  --purple-600: #6D28D9;
+  --purple-700: #5B21B6;
+  --purple-800: #3B0764;
+
+  --green-25: #F0FDF4;
+  --green-50: #DCFCE7;
+  --green-100: #BBF7D0;
+  --green-200: #86EFAC;
+  --green-300: #4ADE80;
+  --green-400: #22C55E;
+  --green-500: #16A34A;
+  --green-600: #15803D;
+  --green-700: #166534;
+  --green-800: #14532D;
+
+  --red-25: #FEF2F2;
+  --red-50: #FEE2E2;
+  --red-100: #FECACA;
+  --red-200: #FCA5A5;
+  --red-300: #F87171;
+  --red-400: #EF4444;
+  --red-500: #DC2626;
+  --red-600: #B91C1C;
+  --red-700: #991B1B;
+  --red-800: #7F1D1D;
+
+  --yellow-25: #FFFBEB;
+  --yellow-50: #FEF7C3;
+  --yellow-100: #FEED8A;
+  --yellow-200: #FDE047;
+  --yellow-300: #FACC15;
+  --yellow-400: #EAB308;
+  --yellow-500: #CA8A04;
+  --yellow-600: #A16207;
+  --yellow-700: #854D0E;
+  --yellow-800: #713F12;
+
+
+  /* --- SEMANTIC TOKENS (DARK MODE DEFAULT) --- */
+  /* Surfaces */
+  --surface-primary: var(--grey-900);
+  --surface-secondary: var(--grey-800);
+  --surface-tertiary: var(--grey-700);
+  --surface-overlay: var(--grey-800);
+  --surface-interactive-hover: var(--grey-700);
+  --surface-interactive-pressed: var(--grey-600);
+  --bg-muted: var(--grey-800);
+  
+  /* Text */
+  --text-primary: var(--grey-25);
+  --text-secondary: var(--grey-200);
+  --text-tertiary: var(--grey-300);
+  --text-muted: var(--grey-400); /* Do not use text-muted on white bg */
+  --text-faint: var(--grey-500); 
+  --text-on-brand: var(--white);
+  --text-success: var(--green-300);
+  --text-warning: var(--yellow-300);
+  --text-error: var(--red-300);
+  
+  /* Borders */
+  --border-faint: var(--grey-800);
+  --border-subtle: var(--grey-700);
+  --border-moderate: var(--grey-600);
+
+  /* Brand / Accents */
+  --brand-primary: var(--orange-500);
+  --brand-secondary: var(--blue-500);
+  
+  /* Background Action states */
+  --bg-success: var(--green-900);
+  --bg-warning: var(--yellow-900);
+  --bg-error: var(--red-900);
+
+}
+
+
+/* --- LIGHT MODE OVERRIDES --- */
+body.is-light-mode {
+  /* Surfaces */
+  --surface-primary: var(--grey-25);
+  --surface-secondary: var(--grey-50);
+  --surface-tertiary: var(--grey-100);
+  --surface-overlay: var(--white);
+  --surface-interactive-hover: var(--grey-100);
+  --surface-interactive-pressed: var(--grey-200);
+  --bg-muted: var(--grey-50);
+
+  /* Text WCAG Mappings */
+  --text-primary: var(--grey-800); /* AAA on 25/50 bg */
+  --text-secondary: var(--grey-700); /* AA on 25 bg */
+  --text-tertiary: var(--grey-600);
+  --text-muted: var(--grey-500);
+  --text-faint: var(--grey-400); 
+  --text-on-brand: var(--white);
+  --text-success: var(--green-700); /* AA on 25 bg */
+  --text-warning: var(--yellow-700); /* AA on 25 bg */
+  --text-error: var(--red-700); /* AA on 25 bg */
+  
+  /* Borders */
+  --border-faint: var(--grey-100);
+  --border-subtle: var(--grey-200);
+  --border-moderate: var(--grey-300);
+
+  /* Brand / Action Actions */
+  --brand-primary: var(--orange-600); /* Buttons 600+ with white text */
+  --brand-secondary: var(--blue-600); /* Buttons 600+ with white text */
+  
+  --bg-success: var(--green-50);
+  --bg-warning: var(--yellow-50);
+  --bg-error: var(--red-50);
+}
+
+
+/* --- PRIMITIVE TOKENS --- */
+
+
+/* --- LIGHT MODE OVERRIDES --- */
+
+
+/* --- PRIMITIVE TOKENS --- */
+
+
+/* --- LIGHT MODE OVERRIDES --- */
+
+
+/* --- PRIMITIVE TOKENS --- */
+
+
+/* --- LIGHT MODE OVERRIDES --- */
+
+
+/* --- PRIMITIVE TOKENS --- */
+
+
+/* --- LIGHT MODE OVERRIDES --- */
+
+
+/* --- PRIMITIVE TOKENS --- */
+
+
+/* --- LIGHT MODE OVERRIDES --- */
+
+
+/* --- PRIMITIVE TOKENS --- */
+
+
+/* --- LIGHT MODE OVERRIDES --- */
+
+
+
+
+
+
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+
+
+.showcase-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.component-section {
+  margin-bottom: 80px;
+}
+
+.section-label {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}

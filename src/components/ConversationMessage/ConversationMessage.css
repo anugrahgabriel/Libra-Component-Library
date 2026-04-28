@@ -1,0 +1,159 @@
+.conversation-message-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0px;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bubble-plus-attachments {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0px;
+  gap: 10px;
+  width: 100%;
+}
+
+.bubble-attachments-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0px;
+  height: 32px; /* Standardized to 32px */
+  width: 100%; 
+  cursor: pointer;
+  transition: gap 0.3s ease;
+}
+
+.bubble-attachments-row.grouped {
+  gap: 0;
+}
+
+.bubble-attachments-row.expanded {
+  gap: 11px;
+}
+
+/* Stacking trick for grouped attachments with smooth transition */
+.attachment-container-grouped,
+.attachment-container-grouped-offset,
+.attachment-container-grouped-offset-double {
+  transition: all 0.3s ease;
+}
+
+.bubble-attachments-row.grouped .attachment-container-grouped,
+.bubble-attachments-row.grouped .attachment-container-grouped-offset {
+  margin-right: -120px;
+}
+
+.bubble-attachments-row.expanded .attachment-container-grouped,
+.bubble-attachments-row.expanded .attachment-container-grouped-offset {
+  margin-right: 0px;
+}
+
+.message-bubble {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 6px 12px;
+  gap: 10px;
+  width: fit-content;
+  height: fit-content;
+  max-width: 380px;
+  background: var(--orange-800);
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+
+.message-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-muted);
+  flex-grow: 1;
+}
+
+/* Updated Action Icons logic - matched to ai-action-icon-box style */
+.bubble-actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 8px 0px 0px 0px;
+  gap: 8px;
+  width: 100%;
+  height: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.bubble-actions.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bubble-action-icon-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.bubble-action-text-btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.bubble-action-icon-box svg,
+.bubble-action-text-btn {
+  transition: opacity 0.2s;
+}
+
+.bubble-action-icon-box:hover svg,
+.bubble-action-text-btn:hover {
+  opacity: 0.7;
+}
+
+/* Entry Animation for new messages */
+.conversation-message-container.is-entering {
+  animation: user-bubble-launch 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: center top;
+}
+
+/* Light Mode Overrides */
+body.is-light-mode .message-bubble {
+  background: var(--orange-400); /* Libra Orange */
+}
+
+body.is-light-mode .message-text {
+  color: var(--text-faint); /* Standardized light grey text */
+}
+
+@keyframes user-bubble-launch {
+  0% { 
+    opacity: 0; 
+    transform: translate(24px, 280px) scale(0.94);
+    filter: blur(12px);
+  }
+  40% {
+    opacity: 1;
+    filter: blur(4px);
+  }
+  100% { 
+    opacity: 1; 
+    transform: translate(0, 0) scale(1); 
+    filter: blur(0);
+  }
+}

@@ -1,0 +1,372 @@
+/* SettingsMenu.css - Industrial Popover Primitives */
+
+.settings-menu-root {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface-secondary); /* Grey 800 */
+  border: 0.8px solid var(--border-subtle); /* Grey 700 */
+  border-radius: 18px;
+  padding: 6px 5px;
+  box-shadow: 0px 8px 24px 4px rgba(15, 15, 16, 0.15);
+  width: 200px;
+  gap: 2px;
+  box-sizing: border-box;
+  z-index: 1000;
+  animation: popover-reveal 0.15s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes popover-reveal {
+  0% { transform: translateY(4px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.settings-menu-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settings-row {
+  position: relative;
+  height: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.settings-row:hover {
+  background-color: var(--surface-tertiary); /* Grey 700 */
+}
+
+/* Submenu Bridge - Relatively positioned to trigger row like Model Selector */
+.settings-row.has-submenu {
+  overflow: visible;
+}
+
+/* Industrial Mouse Bridge - Precisely calibrated to row height to prevent overlapping neighbors */
+.settings-row.has-submenu::after {
+  content: "";
+  position: absolute;
+  top: 0; /* Aligned exactly to trigger row */
+  bottom: 0;
+  left: 100%;
+  width: 40px; /* Precise gap coverage */
+  background: transparent;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.connectors-submenu-wrapper {
+  position: absolute;
+  top: 0; /* Aligned to trigger row top as per Model Selector tooltips */
+  left: 100%; /* Pointing direction: Right */
+  z-index: 2000;
+  animation: sub-popover-reveal 0.15s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes sub-popover-reveal {
+  0% { transform: translateX(4px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+/* Direction-Up Logic: Anchoring the submenu to the BOTTOM-LEFT instead of TOP-LEFT */
+.settings-menu-root.direction-up .connectors-submenu-wrapper {
+  top: auto;
+  bottom: 0;
+  animation: sub-popover-reveal-up 0.15s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes sub-popover-reveal-up {
+  0% { transform: translate(4px, 4px); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+
+.settings-row-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.settings-icon {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.settings-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  user-select: none;
+}
+
+.settings-row-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Circle Toggle */
+.settings-toggle {
+  width: 14px; 
+  height: 14px; 
+  background: transparent;
+  border: 1.2px solid var(--border-subtle);
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.settings-toggle.active {
+  border-color: var(--orange-400);
+}
+
+.toggle-handle {
+  width: 6px; 
+  height: 6px; 
+  background: transparent;
+  border-radius: 50%;
+}
+
+.settings-toggle.active .toggle-handle {
+  background: var(--orange-400);
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 8px rgba(243, 111, 31, 0.4);
+}
+
+.settings-divider {
+  height: 0.8px;
+  background-color: var(--surface-tertiary); /* Grey 750 - Next darker from Grey 700 */
+  margin: 4px 8px; /* Matched to Thread Option spec */
+}
+
+/* Favicon Stack */
+.settings-favicon-stack {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  pointer-events: none;
+}
+
+.stack-icon, .stack-count {
+  width: 20px; /* Decreased by 2px */
+  height: 20px;
+  border-radius: 50%;
+  border: 1.2px solid var(--border-subtle); /* Grey 750 (Sync with menu bg) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -6px; /* Adjusted overlap for smaller size */
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  background: var(--white); /* High-fidelity circular background layer */
+}
+
+/* Reversed stacking: Last item on top */
+.stack-icon:nth-child(1) { z-index: 1; margin-left: 0; }
+.stack-icon:nth-child(2) { z-index: 2; }
+.stack-icon:nth-child(3) { z-index: 3; }
+.stack-count { 
+  z-index: 4; /* Over, not under */
+  background: var(--surface-tertiary); /* Industrial Number Label Background */
+  color: var(--text-secondary); 
+  border-color: var(--border-subtle);
+  font-family: 'Inter', sans-serif;
+  font-size: 8.5px; /* Scaled down proportionally */
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.stack-brand-img {
+  width: 70%; /* Padding for the circular bg layer */
+  height: 70%;
+  object-fit: contain;
+}
+
+/* Light Mode Overrides */
+body.is-light-mode .stack-icon,
+body.is-light-mode .stack-count {
+  border-color: var(--border-faint); /* Matches LM bg */
+}
+
+body.is-light-mode .stack-count {
+  background: var(--surface-tertiary); /* Grey 150 */
+  color: var(--text-primary);
+}
+
+/* Legacy stack styles removed in favor of high-fidelity Favicon Stack */
+
+/* Connectors Menu High Fidelity */
+.connectors-menu-root {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface-secondary);
+  border: 0.8px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 6px 5px;
+  box-shadow: 0px 12px 32px rgba(15, 15, 16, 0.4);
+  width: 300px; 
+  gap: 1px;
+}
+
+.connector-row {
+  height: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 12px;
+  transition: background 0.2s;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.connector-row:hover {
+  background-color: var(--surface-tertiary);
+}
+
+.connector-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.connector-icon-box {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-muted); /* Matched to Settings icons (Grey 500) */
+}
+
+.connector-icon-box svg {
+  display: block;
+}
+
+.connector-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.beta-badge {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 0 5px;
+  height: 15px;
+  background: var(--surface-tertiary);
+  color: var(--text-faint);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 6px;
+}
+
+/* Action Button - Show on Hover Only - Matched to Model Selector child menu */
+.connector-action-btn {
+  background: transparent;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px; 
+  font-weight: 400; 
+  line-height: 20px; 
+  color: var(--text-muted); 
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  margin-left: 12px;
+  opacity: 0; /* Hidden by default */
+  transform: translateX(4px); 
+}
+
+.connector-row:hover .connector-action-btn {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--text-tertiary); /* Earlier color: Grey 300 */
+}
+
+.connectors-footer-divider {
+  height: 0.8px;
+  background-color: var(--surface-tertiary); /* Grey 750 - Next darker from Grey 700 */
+  margin: 6px 8px; /* Matched to Thread Option spec */
+}
+
+/* Footer aligned to Settings row dimensions */
+.connectors-footer {
+  height: 28px; 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.connectors-footer:hover {
+  background-color: var(--surface-tertiary);
+}
+
+/* Light Mode Overrides */
+body.is-light-mode .settings-menu-root,
+body.is-light-mode .connectors-menu-root {
+  background-color: var(--surface-primary);
+  border: 0.8px solid var(--border-subtle);
+  box-shadow: 0px 8px 24px rgba(15, 15, 16, 0.08);
+}
+
+body.is-light-mode .settings-text,
+body.is-light-mode .connector-name {
+  color: var(--text-primary);
+}
+
+body.is-light-mode .settings-row:hover,
+body.is-light-mode .connector-row:hover,
+body.is-light-mode .connectors-footer:hover {
+  background-color: var(--surface-secondary);
+}
+
+body.is-light-mode .settings-divider,
+body.is-light-mode .connectors-footer-divider {
+  background-color: var(--surface-secondary); /* Grey 100 - Next lighter from Grey 150 */
+}
+
+body.is-light-mode .stack-icon { border-color: var(--border-faint); }
+body.is-light-mode .stack-count { background: var(--surface-secondary); }
+
+body.is-light-mode .settings-toggle { border-color: var(--border-subtle); }
+body.is-light-mode .settings-toggle.active { border-color: var(--orange-400); }
+
+body.is-light-mode .settings-icon,
+body.is-light-mode .connector-icon-box,
+body.is-light-mode .settings-chevron {
+  color: var(--text-faint);
+}
+
+body.is-light-mode .connector-action-btn {
+  color: var(--text-muted); 
+}
+
+body.is-light-mode .connector-row:hover .connector-action-btn {
+  color: var(--text-primary);
+}

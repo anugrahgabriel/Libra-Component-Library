@@ -1,0 +1,315 @@
+/* SidebarMenu.css */
+
+.sidebar-menu-root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 8px; /* Increased vertical padding */
+  gap: 34px;
+  width: 254px; /* Return to industrial width to hug internal rows */
+  height: 100%;
+  background: #1A1A1A; /* Lifted from #161515 — clearly distinct from page bg #050505 */
+  border: 0.5px solid #2E2A28; /* Grey 700 */
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden; /* Restored — needed for border-radius background clipping */
+  color: #9A938F; /* Grey 400 */
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s ease;
+}
+
+.sidebar-menu-root.is-sidebar-minimized {
+  width: 46px;
+}
+
+.sidebar-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px 4px; /* Align logo with row icon */
+  width: 234px;
+  height: 20px;
+  flex: none;
+  transition: width 0.3s ease;
+}
+
+.sidebar-menu-root.is-sidebar-minimized .sidebar-header {
+  width: 30px;
+  padding: 0;
+  justify-content: center;
+}
+
+.sidebar-branding {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  height: 20px;
+}
+
+.sidebar-logo {
+  width: 20px;
+  height: 20px;
+  background: #E86103;
+  mix-blend-mode: difference;
+  border-radius: 4px;
+}
+
+.sidebar-brand-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 20px;
+  color: #B8B2AE; /* Grey 300 */
+  white-space: nowrap;
+}
+
+.sidebar-minimise-btn {
+  width: 14px;
+  height: 14px;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-main-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  width: 234px;
+  flex-grow: 1;
+  overflow: visible; /* Changed from hidden to avoid clipping hover states */
+  transition: width 0.3s ease;
+}
+
+.sidebar-menu-root.is-sidebar-minimized .sidebar-main-wrapper {
+  width: 30px;
+}
+
+.sidebar-top-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  flex: none;
+}
+
+.sidebar-history-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  flex-grow: 1;
+  overflow: visible;
+}
+
+.sidebar-section-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 20px;
+  color: #7A736F; /* Grey 500 */
+  padding-left: 4px;
+  flex: none;
+}
+
+.sidebar-scroll-container {
+  width: 100%;
+  flex-grow: 1;
+  overflow-y: auto;
+  overflow-x: visible; /* Allow hover states to bleed right */
+  scrollbar-width: none;
+}
+
+.sidebar-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 234px;
+  padding-top: 12px;
+  flex: none;
+  margin-top: auto; /* Push to bottom */
+}
+
+.sidebar-footer.is-minimized {
+  gap: 8px; /* Tighter in minimized state */
+  padding-top: 0;
+}
+
+.sidebar-user-block {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px 0 2px;
+  width: 234px;
+  height: 34px;
+  border-top: 0.8px solid #2E2A28; /* Grey 700 - Lighter for dark mode visibility */
+  cursor: pointer;
+  transition: width 0.3s ease;
+}
+
+.sidebar-menu-root.is-sidebar-minimized .sidebar-user-block {
+  width: 30px;
+  padding: 8px 0 0 0;
+  justify-content: center;
+}
+
+.sidebar-user-avatar {
+  width: 20px;
+  height: 20px;
+  background: #2E2A28; /* Grey 700 */
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.sidebar-user-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  color: #B8B2AE; /* Grey 300 */
+  letter-spacing: 0;
+  white-space: nowrap; /* Prevent crumbling/wrapping during anim */
+}
+
+@keyframes popover-reveal {
+  0% { transform: translateY(4px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.history-dropdown-menu {
+  background-color: #1A1A1A; /* Grey 800 */
+  border-radius: 18px;
+  padding: 6px 5px; /* Ratio 1.2 (6/5) */
+  box-shadow: 0px 8px 24px 4px rgba(0, 0, 0, 0.15);
+  border: 0.8px solid #2E2A28; /* Grey 700 */
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 176px;
+  min-width: 160px;
+  animation: popover-reveal 0.15s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+.history-menu-item {
+  position: relative;
+  height: 28px; /* Unified Industrial Height */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  color: #B8B2AE; /* Grey 300 */
+  font-size: 14px; /* Unified */
+  font-family: 'Inter', sans-serif;
+  font-weight: 400; /* Unified Industrial Weight */
+  gap: 8px;
+}
+
+.history-menu-item:hover {
+  background-color: #2E2A28; /* Grey 700 */
+}
+
+.history-menu-item.active {
+  background-color: #3C3C3C; /* Slightly lighter than hover */
+}
+
+.menu-item-icon {
+  color: #7A736F; /* Grey 500 - Next darker from Grey 300 */
+  flex-shrink: 0;
+}
+
+.history-menu-divider {
+  height: 0.8px;
+  background-color: #24211F; /* Grey 750 - Next darker from Grey 700 */
+  margin: 4px 8px;
+}
+
+.history-menu-footer {
+  padding: 2px 8px 6px 8px;
+  color: #7A736F; /* Grey 500 */
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+}
+
+
+
+/* Light Mode Overrides - Matched precisely to design tokens */
+body.is-light-mode .sidebar-menu-root {
+  background: #EFEDEC;
+  border: 0.5px solid #E2DFDC;
+  color: #5C5652;
+}
+
+body.is-light-mode .sidebar-brand-name {
+  color: #7A736F;
+}
+
+body.is-light-mode .sidebar-minimise-btn svg {
+  color: #7A736F;
+}
+
+body.is-light-mode .sidebar-section-label {
+  color: #9A938F; /* Precise token match */
+}
+
+body.is-light-mode .sidebar-history-list .sidebar-row-label {
+  color: #5C5652; /* Matched to primary menu row text color */
+}
+
+body.is-light-mode .sidebar-user-block {
+  border-top: 0.8px solid #D9D5D2; /* Grey 150 - Darker for light mode visibility */
+  background: linear-gradient(180deg, rgba(239, 237, 236, 0.87) 9.61%, #EFEDEC 40.1%);
+}
+
+body.is-light-mode .sidebar-user-avatar {
+  background: #9A938F;
+}
+
+body.is-light-mode .sidebar-user-name {
+  color: #7A736F;
+}
+
+body.is-light-mode .history-dropdown-menu {
+  background-color: #F5F5F5;
+  border: 0.8px solid #D0CBC8;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+body.is-light-mode .history-menu-item {
+  color: #161515;
+}
+
+body.is-light-mode .history-menu-item:hover {
+  background-color: #EDE8E5; /* Uni-state: Grey 100 */
+}
+
+body.is-light-mode .history-menu-divider {
+  background-color: #EDE8E5; /* Grey 100 - Next lighter from Grey 150 */
+}
+
+body.is-light-mode .history-menu-footer {
+  color: #9A938F;
+}
+
+body.is-light-mode .menu-item-icon {
+  color: #9A938F; /* Grey 400 - Industrial standard for icons */
+}

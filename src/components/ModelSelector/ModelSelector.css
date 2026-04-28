@@ -1,0 +1,98 @@
+.model-menu {
+  background-color: var(--surface-secondary); /* Grey 800 */
+  border-radius: 18px;
+  padding: 6px 5px; /* Ratio 1.2 (6/5) */
+  box-shadow: 0px 8px 20px 2px rgba(15, 15, 16, 0.12);
+  border: 0.8px solid var(--border-subtle); /* Grey 700 */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: max-content;
+}
+
+.menu-item {
+  position: relative;
+  width: 184px;
+  height: 28px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.menu-item:hover,
+.menu-item.active {
+  background-color: var(--surface-tertiary); /* Uni-state: Grey 700 */
+}
+
+.menu-item-text {
+  color: var(--text-tertiary); /* Grey 300 - Next lighter */
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400; /* Decreased weight to 400 */
+  line-height: 18px;
+  user-select: none;
+}
+
+.menu-divider {
+  height: 0.8px;
+  background-color: var(--surface-tertiary); /* Grey 750 - Next darker from Grey 700 */
+  margin: 4px 8px;
+}
+
+.menu-tooltip {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-left: 0;
+  width: 176px;
+  min-height: 32px;
+  background-color: var(--surface-secondary); /* Grey 800 */
+  padding: 6px 8px;
+  border-radius: 18px;
+  border: 0.8px solid var(--border-subtle); /* Grey 700 */
+  color: var(--text-muted); /* Grey 500 */
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  z-index: 50;
+  pointer-events: none;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0px 8px 20px 2px rgba(15, 15, 16, 0.12);
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+body.is-light-mode .model-menu {
+  background-color: var(--surface-primary);
+  border: 0.8px solid var(--border-subtle);
+  box-shadow: 0px 8px 20px rgba(15, 15, 16, 0.08);
+}
+
+body.is-light-mode .menu-item-text {
+  color: var(--text-primary);
+}
+
+body.is-light-mode .menu-item:hover {
+  background-color: var(--surface-secondary); /* Uni-state: Grey 100 */
+}
+
+body.is-light-mode .menu-item.active {
+  background-color: var(--surface-secondary); /* Uni-state: Grey 100 */
+}
+
+body.is-light-mode .menu-divider {
+  background-color: var(--surface-secondary); /* Grey 100 - Next lighter from Grey 150 */
+}
+
+body.is-light-mode .menu-tooltip {
+  background-color: var(--surface-primary);
+  border: 0.8px solid var(--border-subtle);
+  color: var(--text-tertiary);
+  box-shadow: 0px 8px 20px rgba(15, 15, 16, 0.08);
+}

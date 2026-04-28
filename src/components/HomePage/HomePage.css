@@ -1,0 +1,126 @@
+.home-page-root {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    background: transparent;
+}
+
+/* Ambient flickering grid behind composer */
+.home-flicker-bg {
+    position: absolute;
+    top: calc(50% - 294px); /* Moved up 6px */
+    left: calc(50% - 324px); /* Moved 6px left */
+    width: 676px;
+    height: 320px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 70% 55% at 50% 45%, black 5%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 45%, black 5%, transparent 70%);
+    z-index: 0;
+}
+
+.home-sidebar-section {
+    width: fit-content; /* Allow outer section to hug the sidebar component */
+    height: 100%;
+    flex-shrink: 0;
+    border-right: none;
+    background: transparent; /* Move the specific color back to the component */
+    padding: 4px; /* Set to 4px all around per request */
+    box-sizing: border-box;
+    overflow: visible; /* Prevent clipping of popovers */
+}
+
+.home-page-container {
+    flex-grow: 1;
+    height: 100vh; /* Explicit 100vh */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    padding: 0 40px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    position: relative; /* Anchor for absolute FlickeringGrid */
+}
+
+.home-page-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 664px; /* Decreased by 20px per request */
+}
+
+.home-greeting {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 28px; /* Decreased by 4px per request */
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0 0 16px 0; /* 16px above composer */
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+
+.home-composer-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 12px; /* Reduced by another 8px per request (20-8) */
+}
+
+.home-suggestions-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: center;
+}
+
+.home-suggestions-cards {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.home-prompt-suggestions {
+    width: 100%;
+    max-width: 664px; /* Decreased by 20px per request */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.home-try-libra-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-tertiary); /* Grey 400 */
+    margin: 0 0 16px 0;
+    text-align: left;
+}
+
+@keyframes fade-in-down {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
