@@ -13,9 +13,17 @@
   --grey-400: #A1A1AA;
   --grey-500: #71717A;
   --grey-600: #52525B;
-  --grey-700: #3F3F46;
-  --grey-800: #27272A;
-  --grey-900: #18181B;
+  --grey-700: #2A2E2E;
+  --grey-800: #1F2222;
+  --grey-850: #131616;
+  --grey-900: #0F1212;
+  
+  /* Warm Greys - Industrial Tone */
+  --warm-grey-25: #F5F3F1;
+  --warm-grey-50: #EDEAE7;
+  --warm-grey-100: #E6E2DE;
+  --warm-grey-200: #DDD8D3;
+  --warm-grey-300: #C7C1BC;
 
 
   --orange-25: #FFF5EF;
@@ -120,7 +128,7 @@
 
   /* --- SEMANTIC TOKENS (DARK MODE DEFAULT) --- */
   /* Surfaces */
-  --surface-primary: var(--grey-900);
+  --surface-primary: var(--grey-850);
   --surface-secondary: var(--grey-800);
   --surface-tertiary: var(--grey-700);
   --surface-overlay: var(--grey-800);
@@ -144,27 +152,133 @@
   --border-subtle: var(--grey-700);
   --border-moderate: var(--grey-600);
 
+  /* Base Backgrounds */
+  --bg-color: var(--grey-900);
+  --text-color: var(--grey-25);
+
+  /* --- INDUSTRIAL DESIGN SYSTEM TOKENS --- */
+  --background-secondary-default: #0F1212;                   /* Industrial Dark Primary - Sidebar */
+  --background-secondary-subtle-hover: #181B1B;              /* Darker Industrial Hover */
+  --background-secondary-bold-selected: #181B1B;             /* Matched to Hover */
+  --background-secondary-bold-selected-hovered: #272A2A;    /* Darker Hover state over selected item */
+  --background-admin-avatar: #57514D;
+  --background-composer: #181B1B;
+  --shadow-composer: none;
+  
+  --border-secondary-moderate: rgba(39, 42, 42, 0.5);        /* Dark #272A2A @ 50% */
+  --composer-highlight-border: #3B3633;                 /* Figma: composer highlighted border */
+  --composer-highlight-shadow: 0px 0px 3px #6E2C01, 0px 12px 34px rgba(154, 62, 2, 0.26);
+  --border-icon: #C7C1BC;                               /* Figma: action icon color */
+  
+  --content-secondary-default: #A1AAAA;
+  --content-secondary-selected: #D4D7D8;
+  --content-secondary-muted: #6A6969;                   /* Figma: Message content color */
+  --content-secondary-title: #F4F5F5;
+  
+  --action-icon-bg: #333A3A;
+  --action-icon-hover-bg: #525A5B;
+  --action-icon-color: #A39C96;                         /* Figma: Model name / icon color */
+  --action-icon-hover-color: #D4D7D8;
+
+  --background-tertiary-subtle-hover: rgba(161, 170, 170, 0.15); /* Industrial Tertiary Hover */
+  --sidebar-fadeout-gradient: linear-gradient(180deg, rgba(15, 18, 18, 0) 2.23%, #0F1212 31.1%);
+
   /* Brand / Accents */
   --brand-primary: var(--orange-500);
   --brand-secondary: var(--blue-500);
-  
-  /* Background Action states */
-  --bg-success: var(--green-900);
-  --bg-warning: var(--yellow-900);
-  --bg-error: var(--red-900);
 
+  /* Background Action states */
+  --bg-success: #052e16;
+  --bg-warning: #422006;
+  --bg-error: #450a0a;
+
+  /* --- V2 DESIGN SYSTEM TOKENS (SPACING & RADIUS) --- */
+  --spacing-xxxl: 32px;
+  --spacing-xxl: 24px;
+  --spacing-xl: 20px;
+  --spacing-lg: 16px;
+  --spacing-md: 12px;
+  --spacing-sm: 8px;
+  --spacing-xs-sm: 6px;
+  --spacing-xs: 4px;
+  --spacing-xxs: 2px;
+  --spacing-none: 0px;
+
+  --radius-full: 100px;
+  --radius-xl: 12px;
+  --radius-sm-md: 10px;
+  --radius-lg: 8px;
+  --radius-md: 6px;
+  --radius-sm: 4px;
+  --radius-xs: 2px;
+  --radius-none: 0px;
+
+  /* Typography Tokens */
+  --type-size-step-1: 12px;
+  --type-size-step-2: 14px;
+  --type-size-step-3: 16px;
+  --type-size-step-4: 18px;
+  --type-size-step-5: 20px;
+  --type-size-step-6: 22px;
+  --type-size-step-7: 24px;
+
+  --line-height-step-1: 16px;
+  --line-height-step-2: 18px;
+  --line-height-step-3: 20px;
+  --line-height-step-4: 22px;
+  --line-height-step-5: 24px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  --letter-spacing-0: 0px;
+  --letter-spacing-1: -0.4px;
+  --letter-spacing-2: -0.8px;
+
+  --ds-font-system: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Open Sans", system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+body.is-dark {
+  --bg-color: var(--grey-900);
+  --text-color: var(--grey-25);
 }
 
 
 /* --- LIGHT MODE OVERRIDES --- */
 body.is-light-mode {
+  --bg-color: var(--grey-25);
+  --text-color: var(--grey-800);
+
+  /* Industrial Light Mode Mappings */
+  --background-secondary-default: var(--surface-primary);
+  --background-secondary-subtle-hover: var(--warm-grey-25); 
+  --background-secondary-bold-selected: var(--warm-grey-25);
+  --background-secondary-bold-selected-hovered: var(--warm-grey-50);
+  --background-admin-avatar: #57514D;
+  --background-composer: #F5F3F1;
+  --shadow-composer: 0 2px 12px rgba(0, 0, 0, 0.04);
+  
+  --border-secondary-moderate: #E4E7E7;
+  
+  --content-secondary-default: #7A736E;
+  --content-secondary-selected: #272A2A;
+  --content-secondary-muted: #A1A9AA;
+  --content-secondary-title: #272A2A;
+
+  --action-icon-bg: transparent;
+  --action-icon-hover-bg: rgba(0, 0, 0, 0.08);
+  --action-icon-color: #7A736E;
+  --action-icon-hover-color: #272A2A;
+
+  --sidebar-fadeout-gradient: linear-gradient(180deg, rgba(250, 250, 250, 0) 2.23%, #FAFAFA 31.1%);
   /* Surfaces */
   --surface-primary: var(--grey-25);
   --surface-secondary: var(--grey-50);
-  --surface-tertiary: var(--grey-100);
+  --surface-tertiary: var(--warm-grey-50);
   --surface-overlay: var(--white);
-  --surface-interactive-hover: var(--grey-100);
-  --surface-interactive-pressed: var(--grey-200);
+  --surface-interactive-hover: var(--warm-grey-50);
+  --surface-interactive-pressed: var(--warm-grey-100);
   --bg-muted: var(--grey-50);
 
   /* Text WCAG Mappings */

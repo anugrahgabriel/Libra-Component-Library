@@ -1,45 +1,75 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { MoreHorizontal } from 'lucide-react';
+import ThreadOptionsMenu from '../SidebarMenu/ThreadOptionsMenu';
 import './SidebarRow.css';
-
-const DefaultIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2"/>
-    <path d="M12 8V12L15 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-  </svg>
-);
 
 export default function SidebarRow({ 
   icon, 
   label = "Label", 
   isSelected = false, 
   isMinimised = false,
+  isMuted = false,
   showMore = false,
-  onMoreClick = () => {}
+  onMoreClick = () => {},
+  isMenuOpen = false,
+  onMenuToggle = () => {},
+  onClick = () => {}
 }) {
+  const [anchorRect, setAnchorRect] = useState(null);
+  const menuRef = useRef(null);
+  const buttonRef = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        if (isMenuOpen) onMenuToggle(false);
+      }
+    }
+    if (isMenuOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isMenuOpen, onMenuToggle]);
+
+  const handleMoreClick = (e) => {
+    e.stopPropagation();
+    if (!isMenuOpen && buttonRef.current) {
+      setAnchorRect(buttonRef.current.getBoundingClientRect());
+    }
+    onMenuToggle(!isMenuOpen);
+    onMoreClick(e);
+  };
   return (
-    <div className={`sidebar-row-root ${isSelected ? 'is-selected' : ''} ${isMinimised ? 'is-minimised' : ''}`}>
-      <div className="sidebar-row-inner">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexGrow: 1, overflow: 'hidden' }}>
-          {icon && (
-            <div className="sidebar-row-icon-box">
-              {icon}
-            </div>
-          )}
-          {!isMinimised && (
-            <span className="sidebar-row-label">{label}</span>
-          )}
+    <div 
+      className={`sidebar-row-root${isSelected ? ' is-selected' : ''}${isMinimised ? ' is-minimised' : ''}${isMuted ? ' is-muted' : ''}${isMenuOpen ? ' has-menu-open' : ''}`}
+      onClick={onClick}
+    >
+
+      {/* menu icon — 28×28 box, flush left (0 row padding for primary, 6px for history) */}
+      {icon && (
+        <div className="sidebar-row-icon-box">
+          {icon}
         </div>
-        
-        {showMore && !isMinimised && (
-          <div className="sidebar-row-more-btn" onClick={(e) => {
-            e.stopPropagation();
-            onMoreClick(e);
-          }}>
-            <MoreHorizontal size={14} />
+      )}
+
+      {/* label — flex-grow: 1, fills remaining space */}
+      {!isMinimised && (
+        <span className="sidebar-row-label">{label}</span>
+      )}
+
+      {/* options-horizontal — 20×20, hidden by default, reveals on row hover */}
+      {showMore && !isMinimised && (
+        <div className="sidebar-row-more-wrapper" ref={menuRef}>
+          <div
+            ref={buttonRef}
+            className={`sidebar-row-more-btn${isMenuOpen ? ' is-active' : ''}`}
+            onClick={handleMoreClick}
+          >
+            <MoreHorizontal size={12} strokeWidth={1.5} />
           </div>
-        )}
-      </div>
+          {isMenuOpen && <ThreadOptionsMenu onClose={() => onMenuToggle(false)} anchorRect={anchorRect} />}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,0 +1,255 @@
+.page-filters-section {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px 70px;
+  width: 100%;
+  height: 40px;
+  box-sizing: border-box;
+}
+
+.filters-tabs {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 30px;
+  height: 100%;
+  border-bottom: 1px solid var(--border-subtle);
+  position: relative;
+}
+
+.filter-tab {
+  background: transparent;
+  border: none;
+  padding: 2px 0px;
+  cursor: pointer;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.filter-tab-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 20px;
+}
+
+.filter-tab.active .filter-tab-text {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.sliding-tab-indicator {
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  background: var(--orange-400);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+.page-function-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-search-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 4px 12px;
+  gap: 6px;
+  width: 242px;
+  height: 34px;
+  background: transparent;
+  border: 1px solid var(--border-faint);
+  border-radius: 14px;
+  box-sizing: border-box;
+  /* Removed transition to prevent 'shining' glitch on mount/re-order */
+  order: 1;
+}
+
+.page-search-wrapper:focus-within {
+  border-color: var(--border-subtle);
+}
+
+.page-search-input {
+  background: transparent;
+  border: none;
+  color: #ECECEC;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+}
+
+.page-search-input::placeholder {
+  color: #626262;
+}
+
+.page-tools-group {
+  display: flex;
+  gap: 4px;
+  order: 2;
+}
+
+.page-function-bar.is-integrations .page-tools-group {
+  order: 1;
+}
+
+.page-function-bar.is-integrations .page-search-wrapper {
+  order: 2;
+}
+
+.page-function-bar.is-integrations .mcp-cta-btn {
+  height: 30px; box-sizing: border-box;
+  order: 3;
+}
+
+.tool-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tool-btn:hover {
+  background: var(--surface-tertiary);
+}
+
+/* Light Mode Overrides */
+body.is-light-mode .page-search-wrapper {
+  background: transparent;
+  border-color: var(--border-subtle);
+}
+
+body.is-light-mode .page-search-wrapper:focus-within {
+  background: var(--surface-primary);
+  border-color: var(--border-subtle);
+}
+
+body.is-light-mode .page-search-input {
+  color: var(--text-primary);
+}
+
+body.is-light-mode .page-search-input::placeholder {
+  color: var(--text-faint);
+}
+
+body.is-light-mode .filter-tab-text {
+  color: var(--text-muted);
+}
+
+body.is-light-mode .filter-tab.active .filter-tab-text {
+  color: var(--text-primary);
+}
+
+/* MCP Button - Perfectly matching btn-primary from ArcPage */
+.mcp-cta-btn {
+  height: 30px; box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 12px;
+  gap: 6px;
+  background: var(--orange-400); 
+  border: none;
+  border-radius: 8px;
+  color: #F7E0D6;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: inset 0px 1px 0px rgba(255, 255, 255, 0.1);
+  transition: background 0.2s;
+}
+
+.mcp-cta-btn:hover {
+  background: var(--orange-600);
+  color: #FFFFFF; /* High contrast text interaction */
+}
+
+body.is-light-mode .mcp-cta-btn {
+  height: 30px; box-sizing: border-box;
+  background: var(--orange-400); 
+  color: #F7E0D6;
+  box-shadow: none;
+}
+
+body.is-light-mode .mcp-cta-btn:hover {
+  background: var(--orange-600);
+}
+
+.page-search-wrapper:hover {
+  border-color: var(--border-subtle); /* Darker token on hover */
+}
+
+.plus-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #F7E0D6;
+  border-radius: 50%;
+}
+
+.plus-circle svg {
+  stroke: #F7E0D6;
+}
+
+/* ── Auto Label Button (Email Assistant) ── */
+.ea-autolabel-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 6px;
+  background: #1A1A1A;
+  border: 0.8px solid #292929;
+  border-radius: 8px;
+  color: #7B7A7A;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  height: 34px;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.ea-autolabel-btn:hover {
+  color: var(--text-primary);
+  background: #252525;
+}
+
+/* Email Assistant Function Bar Layout Order */
+.page-function-bar.is-email-assistant .page-tools-group {
+  order: 1;
+}
+
+.page-function-bar.is-email-assistant .page-search-wrapper {
+  order: 2;
+}
+
+.page-function-bar.is-email-assistant .ea-autolabel-btn {
+  order: 3;
+}
+
+/* ── Light Mode Overrides for Email Assistant ── */
+body.is-light-mode .ea-autolabel-btn {
+  background: var(--surface-secondary);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+}

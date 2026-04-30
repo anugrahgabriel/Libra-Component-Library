@@ -33,8 +33,9 @@
   color: var(--text-tertiary); /* Grey 300 - Next lighter */
   font-size: 14px;
   font-family: 'Inter', sans-serif;
-  font-weight: 400; /* Decreased weight to 400 */
-  line-height: 18px;
+  font-weight: 500; /* Aligned with Mentions Menu */
+  line-height: 20px; /* Aligned with Mentions Menu */
+  letter-spacing: -0.01em; /* Aligned with Mentions Menu */
   user-select: none;
 }
 
@@ -75,15 +76,15 @@ body.is-light-mode .model-menu {
 }
 
 body.is-light-mode .menu-item-text {
-  color: var(--text-primary);
+  color: var(--text-tertiary);
 }
 
 body.is-light-mode .menu-item:hover {
-  background-color: var(--surface-secondary); /* Uni-state: Grey 100 */
+  background-color: var(--surface-tertiary);
 }
 
 body.is-light-mode .menu-item.active {
-  background-color: var(--surface-secondary); /* Uni-state: Grey 100 */
+  background-color: var(--surface-tertiary);
 }
 
 body.is-light-mode .menu-divider {

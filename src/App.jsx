@@ -27,6 +27,7 @@ import SettingsMenu, { ConnectorsMenu } from './components/SettingsMenu/Settings
 import RecentBlock, { RecentBlockGroup, BrandIcon } from './components/RecentBlock/RecentBlock';
 import ActivityColumn from './components/RecentBlock/ActivityColumn';
 import HomePage from './components/HomePage/HomePage';
+import OnboardingFlow from './components/OnboardingFlow/OnboardingFlow';
 
 import composerSource from './components/Composer/Composer.jsx?raw';
 import composerCss from './components/Composer/Composer.css?raw';
@@ -578,10 +579,11 @@ const componentsData = [
   {
     id: 'sidebar-menu',
     name: 'Sidebar Menu',
-    description: 'The complete navigational sidebar assembly including branding, navigation links, scrollable history, and user profile footer.',
+    description: 'The complete navigational sidebar assembly — populated with thread history and empty state variant (no chats yet).',
     component: (
-      <div style={{ padding: '20px', height: '1000px', display: 'flex', justifyContent: 'center' }}>
+      <div style={{ padding: '20px', height: '1000px', display: 'flex', justifyContent: 'center', gap: '32px' }}>
         <SidebarMenu />
+        <SidebarMenu items={[]} />
       </div>
     ),
     source: `/* SidebarMenu.jsx */\n${sidebarMenuSource}\n\n/* SidebarMenu.css */\n${sidebarMenuCss}`
@@ -762,6 +764,13 @@ const componentsData = [
     description: 'The primary dashboard view featuring a personalized greeting, centralized composer, and contextual workflow suggestions.',
     component: <HomePage />,
     source: `/* HomePage.jsx */\n// Import HomePage from './components/HomePage/HomePage';\n<HomePage />`
+  },
+  {
+    id: 'onboarding-flow',
+    name: 'Onboarding Flow',
+    description: 'A premium, multi-step onboarding experience featuring smooth transitions and industrial design tokens.',
+    component: <OnboardingFlow />,
+    source: `/* OnboardingFlow.jsx */\n// Import OnboardingFlow from './components/OnboardingFlow/OnboardingFlow';\n<OnboardingFlow />`
   }
 ];
 
@@ -772,16 +781,21 @@ function App() {
   const [darkMode, setDarkMode] = useState(true);
 
   useEffect(() => {
-    if (!darkMode) {
-      document.body.classList.add('is-light-mode');
-    } else {
+    if (darkMode) {
+      document.body.classList.add('is-dark');
       document.body.classList.remove('is-light-mode');
+    } else {
+      document.body.classList.add('is-light-mode');
+      document.body.classList.remove('is-dark');
     }
   }, [darkMode]);
 
   return (
     <div className="app-layout">
-      <header className="top-header" style={activeId === 'home-page' ? { justifyContent: 'center' } : {}}>
+      <header className="top-header" style={{
+        ...(['home-page', 'onboarding-flow'].includes(activeId) ? { display: 'none' } : {}),
+        ...(['home-page', 'onboarding-flow'].includes(activeId) ? { justifyContent: 'center' } : {})
+      }}>
         <div className="header-left" style={{ 
           display: 'flex', 
           alignItems: 'center', 
@@ -809,7 +823,7 @@ function App() {
         </div>
       </header>
 
-      <main className={`main-content ${activeId ? 'detail-mode' : ''} ${activeId === 'interaction-components' ? 'is-interaction' : ''} ${activeId === 'reasoning-orchestration' ? 'is-orchestration' : ''} ${activeId === 'home-page' ? 'is-full-width' : ''}`}>
+      <main className={`main-content ${activeId ? 'detail-mode' : ''} ${activeId === 'interaction-components' ? 'is-interaction' : ''} ${activeId === 'reasoning-orchestration' ? 'is-orchestration' : ''} ${['home-page', 'onboarding-flow'].includes(activeId) ? 'is-full-width' : ''}`}>
         {!activeComponent ? (
           <div className="home-view">
             <h2 className="home-title">Components Library</h2>
@@ -833,6 +847,15 @@ function App() {
             </div>
             
             <div className="below-the-fold">
+              {['home-page', 'onboarding-flow'].includes(activeId) && (
+                <section className="component-info-section" style={{ borderBottom: '1px solid var(--surface-tertiary)', marginBottom: '40px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingBottom: '20px' }}>
+                    <h1 onClick={() => setActiveId(null)} style={{ cursor: 'pointer', fontSize: '16px', margin: 0, color: 'var(--text-tertiary)' }}>Libra UI</h1>
+                    <div style={{ width: '1px', height: '14px', background: 'var(--surface-tertiary)' }} />
+                    <button className="back-lib-btn" onClick={() => setActiveId(null)}>Back</button>
+                  </div>
+                </section>
+              )}
               <section className="component-info-section">
                 <h2 className="item-name">{activeComponent.name}</h2>
                 <p className="item-desc">{activeComponent.description}</p>

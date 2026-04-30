@@ -1,0 +1,524 @@
+/* ════════════════════════════════════════════════════════
+   AutoDraftPanel — bottom-right overlay
+   Spec: 500×540 panel, #202020 bg, slides in from bottom
+   ════════════════════════════════════════════════════════ */
+
+/* ── Outer frame (positions the panel bottom-right) ── */
+.adp-overlay-frame {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 20px;
+  position: fixed;
+  width: 560px;
+  height: 630px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  pointer-events: none;
+  animation: adp-slide-up 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes adp-slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Panel card ── */
+.adp-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: 10px;
+  gap: 0;
+  isolation: isolate;
+  position: relative;
+  width: 520px;
+  height: 590px;
+  background: #202020;
+  border: 0.8px solid #2E2E2E;
+  box-shadow: 0px 4px 10px rgba(27, 27, 27, 0.58);
+  border-radius: 12px;
+  pointer-events: all;
+  box-sizing: border-box;
+}
+
+/* ── Close button ── */
+.adp-close-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.adp-close-btn:hover { background: rgba(255,255,255,0.06); }
+
+/* ════════ HEADER ════════ */
+.adp-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px 0px 4px;
+  gap: 10px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.adp-receiver-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 32px 0 0;
+  gap: 4px;
+  width: 100%;
+  height: 24px;
+  box-sizing: border-box;
+}
+
+.adp-mode-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.adp-receiver-chip {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 3px 10px;
+  border: 0.8px solid #2F2F2F;
+  border-radius: 4px;
+  height: 24px;
+}
+
+.adp-receiver-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #A4A4A4;
+  white-space: nowrap;
+}
+
+.adp-cc-bcc {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.adp-cc-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #5E5E5E;
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+.adp-cc-label:hover { color: #8A8A8A; }
+
+.adp-subject-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px 4px;
+  gap: 6px;
+  width: 100%;
+}
+
+.adp-subject-re {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #555;
+}
+
+.adp-subject-val {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #555;
+}
+
+/* ── Divider ── */
+.adp-divider {
+  width: 100%;
+  height: 0;
+  border-top: 0.8px solid #313131;
+  flex-shrink: 0;
+  margin: 4px 0;
+}
+
+/* ════════ BODY ════════ */
+.adp-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 5px 8px;
+  gap: 16px;
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Draft content — each line is a highlighted span */
+.adp-draft-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+}
+
+.adp-draft-line {
+  display: inline-flex;
+  align-items: center;
+  padding: 0px 2px;
+  background: rgba(157, 107, 47, 0.12);
+  border-radius: 2px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #D58422;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Group break between body and salutation */
+.adp-draft-line--salutation {
+  margin-top: 0;
+}
+.adp-draft-content .adp-draft-line:nth-child(5) {
+  margin-top: 16px;
+}
+
+/* Accepted state — remove highlight */
+.adp-draft-line--accepted {
+  background: transparent;
+  color: #C0C0C0;
+}
+
+/* Edit mode textarea */
+.adp-edit-textarea {
+  width: 100%;
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  line-height: 22px;
+  color: #C0C0C0;
+  caret-color: #D58422;
+  min-height: 180px;
+}
+
+/* ── Text block actions bar ── */
+.adp-text-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 4px;
+  gap: 2px;
+  background: #181B1B;
+  border: 1px solid #3B3633;
+  box-shadow: 0px 5px 16px rgba(19, 19, 19, 0.38);
+  border-radius: 14px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.adp-text-actions--expanded {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.adp-text-action-btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 7px;
+  gap: 4px;
+  height: 26px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.adp-text-action-btn span {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #9B9B9B;
+  white-space: nowrap;
+  line-height: 18px;
+}
+
+.adp-text-action-btn:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.adp-text-action-btn--active {
+  background: rgba(255,255,255,0.06) !important;
+}
+
+.adp-text-action-divider {
+  width: 0;
+  height: 18px;
+  border-left: 0.8px solid #313131;
+  margin: 0 2px;
+}
+
+/* ── AI input inner ── */
+.adp-ai-input-inner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  width: 100%;
+  box-sizing: border-box;
+  animation: adp-fade-in 0.18s ease forwards;
+}
+
+.adp-ai-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.12s ease;
+  flex-shrink: 0;
+}
+.adp-ai-add-btn:hover { background: rgba(255,255,255,0.05); }
+
+@keyframes adp-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.adp-ai-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #C0C0C0;
+  caret-color: #D58422;
+}
+
+.adp-ai-input::placeholder { color: #4A4A4A; }
+
+.adp-ai-send-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  padding-left: 2px;
+  width: 26px;
+  height: 26px;
+  background: #272A2A;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.adp-ai-send-btn--active {
+  background: var(--orange-400);
+}
+
+.adp-ai-cursor-mask {
+  width: 12.18px; 
+  height: 15.84px;
+  background-color: #57514D;
+  -webkit-mask: url(/UIs/cursor.svg) no-repeat center;
+  mask: url(/UIs/cursor.svg) no-repeat center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transform: rotate(16deg);
+  border-radius: 0.6px;
+}
+
+.adp-ai-cursor-mask.active {
+  background-color: var(--red-50, #FFFFFF);
+}
+
+.adp-ai-cancel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.12s ease;
+  flex-shrink: 0;
+}
+.adp-ai-cancel-btn:hover { background: rgba(255,255,255,0.06); }
+
+/* ════════ FOOTER ════════ */
+.adp-footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.adp-footer-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.adp-send-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: #2862BA;
+  border: 0.8px solid #5070C7;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 32px;
+}
+
+.adp-send-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  height: 100%;
+}
+
+.adp-send-btn span {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #E6DEDE;
+}
+
+.adp-send-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 100%;
+  background: transparent;
+  border: none;
+  border-left: 0.8px solid #5070C7;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.12s ease;
+}
+.adp-send-chevron:hover { background: rgba(255,255,255,0.1); }
+
+.adp-draft-saved {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #5E5E5E;
+}
+
+.adp-footer-right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+}
+
+.adp-footer-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.adp-footer-icon-btn:hover { background: rgba(255,255,255,0.05); }
+
+/* ════════ LIGHT MODE OVERRIDES ════════ */
+body.is-light-mode .adp-panel { background: var(--surface-primary); border-color: var(--border-subtle); box-shadow: 0px 4px 16px rgba(0,0,0,0.08); }
+body.is-light-mode .adp-close-btn:hover { background: rgba(0,0,0,0.06); }
+body.is-light-mode .adp-close-btn svg { stroke: var(--text-muted); }
+
+body.is-light-mode .adp-receiver-chip { border-color: var(--border-moderate); }
+body.is-light-mode .adp-receiver-text { color: var(--text-primary); }
+body.is-light-mode .adp-cc-label { color: var(--text-muted); }
+body.is-light-mode .adp-cc-label:hover { color: var(--text-primary); }
+body.is-light-mode .adp-subject-re, body.is-light-mode .adp-subject-val { color: var(--text-muted); }
+body.is-light-mode .adp-divider { border-color: var(--border-faint); }
+
+body.is-light-mode .adp-draft-line { background: #FEF3C7; color: #B45309; }
+body.is-light-mode .adp-draft-line--accepted { background: transparent; color: var(--text-primary); }
+body.is-light-mode .adp-edit-textarea { color: var(--text-primary); caret-color: #B45309; }
+
+body.is-light-mode .adp-text-actions { background: var(--surface-primary); border-color: #DDD8D3; box-shadow: 0px 4px 12px rgba(0,0,0,0.06); }
+body.is-light-mode .adp-text-action-btn span { color: var(--text-secondary); }
+body.is-light-mode .adp-text-action-btn svg { stroke: var(--text-secondary); }
+body.is-light-mode .adp-text-action-btn:hover { background: rgba(0,0,0,0.04); }
+body.is-light-mode .adp-text-action-btn--active { background: rgba(0,0,0,0.06) !important; }
+body.is-light-mode .adp-text-action-divider { border-color: var(--border-moderate); }
+
+body.is-light-mode .adp-ai-input { color: var(--text-primary); caret-color: #B45309; }
+body.is-light-mode .adp-ai-input::placeholder { color: var(--text-muted); }
+body.is-light-mode .adp-ai-add-btn:hover { background: rgba(0,0,0,0.04); }
+
+body.is-light-mode .adp-ai-send-btn { background: var(--orange-50); }
+body.is-light-mode .adp-ai-send-btn--active { background: var(--orange-400); border: 1px solid var(--orange-200); box-shadow: inset 0px 1px 0px rgba(255, 255, 255, 0.25), 0px 1px 2px rgba(0, 0, 0, 0.08); }
+
+body.is-light-mode .adp-ai-cursor-mask { background-color: var(--text-faint); }
+body.is-light-mode .adp-ai-cursor-mask.active { background-color: #FFFFFF; }
+body.is-light-mode .adp-ai-cancel-btn:hover { background: rgba(0,0,0,0.06); }
+body.is-light-mode .adp-ai-cancel-btn svg { stroke: var(--text-muted); }
+
+body.is-light-mode .adp-send-group { background: var(--primary, #2563EB); border-color: transparent; }
+body.is-light-mode .adp-send-btn span { color: #FFF; }
+body.is-light-mode .adp-send-chevron:hover { background: rgba(0,0,0,0.1); }
+body.is-light-mode .adp-send-chevron { border-left-color: rgba(255,255,255,0.2); }
+
+body.is-light-mode .adp-draft-saved { color: var(--text-muted); }
+body.is-light-mode .adp-footer-icon-btn:hover { background: rgba(0,0,0,0.05); }
+body.is-light-mode .adp-footer-icon-btn svg { stroke: var(--text-muted); }
+
+body.is-light-mode .adp-mode-group svg { stroke: var(--text-muted); }

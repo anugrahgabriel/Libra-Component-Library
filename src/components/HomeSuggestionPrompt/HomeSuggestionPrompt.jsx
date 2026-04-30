@@ -69,10 +69,33 @@ const tabs = [
   { id: 'summarize', label: 'Summarize', icon: <IconSummarize /> }
 ];
 
+const AppIcon = ({ name }) => {
+  const logos = {
+    slack: 'https://cdn.worldvectorlogo.com/logos/slack-new-logo.svg',
+    notion: 'https://upload.wikimedia.org/wikipedia/commons/4/45/Notion_app_logo.png',
+    gmail: 'https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg'
+  };
+  
+  return (
+    <img 
+      src={logos[name]} 
+      alt={name}
+      style={{ 
+        width: '14px',
+        height: '14px',
+        marginRight: '6px',
+        marginLeft: '2px',
+        verticalAlign: 'middle',
+        objectFit: 'contain'
+      }} 
+    />
+  );
+};
+
 const SUGGESTIONS = [
   <>Remind me every morning Monday to send a status update</>,
-  <>When I get a <span style={{ fontWeight: 500, letterSpacing: 'inherit' }}>Slack</span> message from a client, log it in <span style={{ fontWeight: 500, letterSpacing: 'inherit' }}>Notion</span></>,
-  <>Auto-tag emails with 'urgent' if they mention deadline</>
+  <>When I get a <AppIcon name="slack" /><span style={{ fontWeight: 500, letterSpacing: 'inherit' }}>Slack</span> message from a client, log it in <AppIcon name="notion" /><span style={{ fontWeight: 500, letterSpacing: 'inherit' }}>Notion</span></>,
+  <>Auto-tag <AppIcon name="gmail" />emails with 'urgent' if they mention deadline</>
 ];
 
 export default function HomeSuggestionPrompt() {
@@ -89,11 +112,12 @@ export default function HomeSuggestionPrompt() {
       <div className="suggestions-container">
         <div className="suggestion-integration-banner">
           <div className="banner-main-content">
-            <span className="banner-promo-text">Connect your apps to get more out of every action</span>
+            <span className="banner-promo-text">Connect your apps to power your agent’s pipeline</span>
           </div>
           <div className="banner-close-icon">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--border-subtle)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#57514D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
             </svg>
           </div>
         </div>

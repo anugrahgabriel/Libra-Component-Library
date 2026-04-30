@@ -13,87 +13,135 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  padding: 0px;
-  gap: 10px;
+  padding: 24px 0px 0px 0px;                     /* Added headroom for rotated cards */
+  width: 100%;
+  max-width: 500px;
+  overflow: visible;                             /* Prevent clipping */
+}
+
+/* Stacking / scattered attachments — Redesigned as flex-row to 'hug height' */
+.bubble-attachments-stack {
+  display: flex;
+  flex-direction: row;                           /* Spec: Row-based stacking */
+  justify-content: flex-end;
+  align-items: center;
+  isolation: isolate;
+  position: relative;
+  width: auto;
+  min-height: 70px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bubble-attachments-stack.is-grouped {
+  gap: 0;
+  padding: 0px 6px 12px 12px;
+  margin: -12px 0px;
+  transform: rotate(1deg);                       /* Spec: Entire row rotated 1deg */
+  min-width: 237px;                              /* Prevent collapse due to negative margins */
+}
+
+.bubble-attachments-stack.is-expanded {
+  gap: 11px;                                     /* Figma: gap 11px expanded */
+  padding: 10px 6px;
+  margin: 0px 0px 4px 0px;                       /* Adjusted gap to bubble */
+  transform: none;                               /* Explicitly remove all rotation */
   width: 100%;
 }
 
-.bubble-attachments-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 0px;
-  height: 32px; /* Standardized to 32px */
-  width: 100%; 
-  cursor: pointer;
-  transition: gap 0.3s ease;
+.attachment-layer {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  will-change: transform, margin;                /* Optimize for animation */
+  backface-visibility: hidden;                   /* Smoother text during rotation */
 }
 
-.bubble-attachments-row.grouped {
-  gap: 0;
-}
-
-.bubble-attachments-row.expanded {
-  gap: 11px;
-}
-
-/* Stacking trick for grouped attachments with smooth transition */
-.attachment-container-grouped,
-.attachment-container-grouped-offset,
-.attachment-container-grouped-offset-double {
-  transition: all 0.3s ease;
-}
-
-.bubble-attachments-row.grouped .attachment-container-grouped,
-.bubble-attachments-row.grouped .attachment-container-grouped-offset {
+.is-grouped .attachment-layer.layer-3 {
+  z-index: 0;
+  transform: none;                               /* Spec Item 1: No internal rotation */
   margin-right: -120px;
+  box-shadow: 0px 12px 8px rgba(28, 28, 28, 0.06); /* Softened shadow */
 }
 
-.bubble-attachments-row.expanded .attachment-container-grouped,
-.bubble-attachments-row.expanded .attachment-container-grouped-offset {
-  margin-right: 0px;
+.is-grouped .attachment-layer.layer-1 {
+  z-index: 1;
+  transform: rotate(1deg);                       /* Spec Item 2: rotate 1deg */
+  margin-right: -120px;                          /* Figma: negative right margin for overlap */
+  box-shadow: 0px 12px 8px rgba(28, 28, 28, 0.06); /* Softened shadow */
+}
+
+.is-grouped .attachment-layer.layer-2 {
+  z-index: 2;
+  transform: rotate(3deg);                       /* Spec Item 3: rotate 3deg */
+  box-shadow: -6px 14px 8px rgba(28, 28, 28, 0.06); /* Softened shadow */
+}
+
+.is-expanded .attachment-layer {
+  transform: none;                               /* Explicitly remove all rotation */
+  margin: 0;
+  box-shadow: none;                              /* Flat in expanded view */
+}
+
+.attachment-fadeout {
+  position: absolute;
+  width: 256px;                                   /* Increased by 6px from left */
+  height: 70px;                                   /* Increased to cover deep shadows */
+  right: -0.36px;                                  /* Figma: -0.36px */
+  top: 20px;                                      /* Adjusted top */
+  background: linear-gradient(to bottom, transparent 0%, var(--surface-primary) 60%);
+  z-index: 4;                                     /* Increased to be above all cards */
+  pointer-events: none;
+  transition: opacity 0.3s ease;               /* Smooth fade in/out */
+  opacity: 1;
+}
+
+.attachment-fadeout.is-hidden {
+  opacity: 0;
 }
 
 .message-bubble {
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 6px 12px;
+  padding: 8px 14px;                             /* Figma: 8px 14px */
   gap: 10px;
-  width: fit-content;
-  height: fit-content;
-  max-width: 380px;
-  background: var(--orange-800);
-  border-radius: 18px;
+  width: auto;                                   /* Fixed width collapse */
+  max-width: 320px;
+  height: auto;
+  background: #6E2C01;                           /* Figma: #6E2C01 */
+  border-radius: 16px;                           /* Figma: 16px */
   box-sizing: border-box;
+  z-index: 2;
+  align-self: flex-end;                          /* Ensure bubble stays on the right */
 }
 
 .message-text {
   font-family: 'Inter', sans-serif;
   font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
-  color: var(--text-muted);
+  font-size: 16px;                               /* Figma: 16px */
+  line-height: 24px;                             /* Figma: 24px */
+  color: #FF8C47;                                /* Figma: #FF8C47 */
   flex-grow: 1;
+  display: block;
+  white-space: pre-wrap;                         /* Preserve text wrapping */
 }
 
-/* Updated Action Icons logic - matched to ai-action-icon-box style */
+/* Bubble Actions */
 .bubble-actions {
   display: flex;
   flex-direction: row;
   justify-content: flex-end;
   align-items: center;
-  padding: 8px 0px 0px 0px;
+  padding: 0px 2px 0px 0px;
   gap: 8px;
   width: 100%;
+  max-width: 500px;
   height: 20px;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
 }
 
-.bubble-actions.visible {
+.conversation-message-container:hover .bubble-actions {
   opacity: 1;
   pointer-events: auto;
 }
@@ -102,58 +150,42 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
+  border-radius: 10px;
   cursor: pointer;
+  background: transparent;                       /* Ghost by default */
+  border: none;                                    /* No default border */
+  transition: background 0.2s ease;
+  box-sizing: border-box;
 }
 
-.bubble-action-text-btn {
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  line-height: 18px;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: opacity 0.2s;
+.bubble-action-icon-box:hover {
+  background: var(--background-tertiary-subtle-hover);   /* Token: background/secondary-subtle-hover mapping */
 }
 
-.bubble-action-icon-box svg,
-.bubble-action-text-btn {
-  transition: opacity 0.2s;
+.bubble-action-icon-box svg {
+  color: var(--text-faint);                        /* Figma vector stroke */
+  width: 14px;                                     /* Consistent size */
+  height: 14px;
 }
 
-.bubble-action-icon-box:hover svg,
-.bubble-action-text-btn:hover {
-  opacity: 0.7;
-}
-
-/* Entry Animation for new messages */
+/* Entry Animation */
 .conversation-message-container.is-entering {
   animation: user-bubble-launch 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   transform-origin: center top;
 }
 
+@keyframes user-bubble-launch {
+  0% { opacity: 0; transform: translate(24px, 40px) scale(0.94); filter: blur(12px); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); filter: blur(0); }
+}
+
 /* Light Mode Overrides */
 body.is-light-mode .message-bubble {
-  background: var(--orange-400); /* Libra Orange */
+  background: #FFE9DD;                           /* Figma: #FFE9DD */
 }
 
 body.is-light-mode .message-text {
-  color: var(--text-faint); /* Standardized light grey text */
-}
-
-@keyframes user-bubble-launch {
-  0% { 
-    opacity: 0; 
-    transform: translate(24px, 280px) scale(0.94);
-    filter: blur(12px);
-  }
-  40% {
-    opacity: 1;
-    filter: blur(4px);
-  }
-  100% { 
-    opacity: 1; 
-    transform: translate(0, 0) scale(1); 
-    filter: blur(0);
-  }
+  color: #C24F02;                                /* Figma: #C24F02 */
 }

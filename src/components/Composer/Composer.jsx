@@ -151,9 +151,15 @@ const Composer = ({ isEmbedded = false, onSend, menuDirection = 'down' }) => {
 
   return (
     <div 
-      className="composer-ultimate-wrapper" 
-      style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: isEmbedded ? '100%' : '684px' }}
+      className={`composer-ultimate-wrapper ${hasAttachment ? 'has-attachments' : ''}`} 
+      style={{ width: isEmbedded ? '100%' : '736px' }}
     >
+      {hasAttachment && (
+        <div className="composer-attachments-row">
+          <AttachmentBlock onRemove={() => setHasAttachment(false)} />
+        </div>
+      )}
+
       <div className={containerClass} ref={containerRef} style={{ zIndex: 10, width: '100%' }}>
 
         {showMentions && (
@@ -167,11 +173,6 @@ const Composer = ({ isEmbedded = false, onSend, menuDirection = 'down' }) => {
         )}
 
         <div className="composer-input-attachment-group">
-          {hasAttachment && (
-            <div className="composer-attachments-row" style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', padding: '14px 14px 3px', gap: '8px', width: '100%', boxSizing: 'border-box' }}>
-              <AttachmentBlock onRemove={() => setHasAttachment(false)} />
-            </div>
-          )}
           <div className={isEmbedded ? "interaction-composer-input-strip" : "composer-input-wrapper"}>
             <div className="input-with-ghost-wrapper" style={{ position: 'relative', width: '100%' }}>
                 <div className="ghost-text-mirror">
@@ -207,13 +208,13 @@ const Composer = ({ isEmbedded = false, onSend, menuDirection = 'down' }) => {
             <div className="controls-left-group">
               <div className="action-tools-group">
                 <button className="action-icon-btn" onClick={handlePaperclip}>
-                  <Paperclip size={16} strokeWidth={2} color={isLightMode ? "var(--text-tertiary)" : "var(--text-muted)"} />
+                  <Paperclip size={16} strokeWidth={1.5} color="var(--action-icon-color)" />
                 </button>
                 <button className="action-icon-btn" onClick={() => setIsCloudOff(!isCloudOff)}>
                   {isCloudOff ? (
-                    <CloudOff size={18} strokeWidth={2} color={isLightMode ? "var(--text-tertiary)" : "var(--text-muted)"} />
+                    <CloudOff size={18} strokeWidth={1.5} color="var(--action-icon-color)" />
                   ) : (
-                    <Cloud size={18} strokeWidth={2} color={isLightMode ? "var(--text-tertiary)" : "var(--text-muted)"} />
+                    <Cloud size={18} strokeWidth={1.5} color="var(--action-icon-color)" />
                   )}
                 </button>
                 <div style={{ position: 'relative' }}>
@@ -221,7 +222,7 @@ const Composer = ({ isEmbedded = false, onSend, menuDirection = 'down' }) => {
                     className={`action-icon-btn settings-trigger ${isSettingsOpen ? 'active' : ''}`} 
                     onClick={() => setIsSettingsOpen(!isSettingsOpen)}
                   >
-                    <Settings2 size={18} strokeWidth={2} color={isLightMode ? "var(--text-tertiary)" : "var(--text-muted)"} />
+                    <Settings2 size={18} strokeWidth={1.5} color="var(--action-icon-color)" />
                   </button>
                   {isSettingsOpen && (
                     <div 
@@ -259,19 +260,20 @@ const Composer = ({ isEmbedded = false, onSend, menuDirection = 'down' }) => {
 
             <div className="controls-right-group">
               <button className="mic-btn-wrapper">
-                 <Mic size={18} strokeWidth={2} color={isLightMode ? "var(--text-tertiary)" : "var(--text-muted)"} />
+                 <Mic size={18} strokeWidth={1.5} color="var(--action-icon-color)" />
               </button>
               <button className={`send-btn-wrapper ${isActive ? 'active' : ''}`} onClick={handleSubmit}>
                  <div 
                    style={{ 
-                     width: '14px', 
-                     height: '14px',
-                     backgroundColor: isActive ? 'var(--red-50)' : 'var(--orange-600)',
+                     width: '12.18px', 
+                     height: '15.84px',
+                     backgroundColor: isActive ? 'var(--red-50)' : '#57514D',
                      WebkitMask: 'url(/UIs/cursor.svg) no-repeat center',
                      mask: 'url(/UIs/cursor.svg) no-repeat center',
                      WebkitMaskSize: 'contain',
                      maskSize: 'contain',
-                     transform: 'rotate(12deg) translateX(-2px)',
+                     transform: 'rotate(16deg)',
+                     borderRadius: '0.6px'
                    }} 
                  />
               </button>

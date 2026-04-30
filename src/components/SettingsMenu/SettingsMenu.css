@@ -103,7 +103,9 @@
 .settings-text {
   font-family: 'Inter', sans-serif;
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.01em;
   color: var(--text-tertiary);
   user-select: none;
 }
@@ -264,9 +266,13 @@ body.is-light-mode .stack-count {
 .connector-name {
   font-family: 'Inter', sans-serif;
   font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.01em;
   color: var(--text-tertiary);
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .beta-badge {
@@ -337,13 +343,13 @@ body.is-light-mode .connectors-menu-root {
 
 body.is-light-mode .settings-text,
 body.is-light-mode .connector-name {
-  color: var(--text-primary);
+  color: var(--text-tertiary); /* Aligned with Thread Options Menu */
 }
 
 body.is-light-mode .settings-row:hover,
 body.is-light-mode .connector-row:hover,
 body.is-light-mode .connectors-footer:hover {
-  background-color: var(--surface-secondary);
+  background-color: var(--surface-tertiary);
 }
 
 body.is-light-mode .settings-divider,

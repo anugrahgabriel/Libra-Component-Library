@@ -3,13 +3,13 @@ import './AttachmentBlock.css';
 
 // Close X icon — two crossing lines at 45°
 const CloseIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <line x1="3" y1="3" x2="11" y2="11" stroke="var(--border-subtle)" strokeWidth="1.2" strokeLinecap="round"/>
-    <line x1="11" y1="3" x2="3" y2="11" stroke="var(--border-subtle)" strokeWidth="1.2" strokeLinecap="round"/>
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="3" y1="3" x2="9" y2="9" stroke="var(--text-faint)" strokeWidth="1" strokeLinecap="round"/>
+    <line x1="9" y1="3" x2="3" y2="9" stroke="var(--text-faint)" strokeWidth="1" strokeLinecap="round"/>
   </svg>
 );
 
-export default function AttachmentBlock({ icon, name = "Figma", context = "figma.com", onRemove }) {
+export default function AttachmentBlock({ icon, name = "Figma", context = "figma.com", onRemove, showRemove = true }) {
   const [isHovered, setIsHovered] = useState(false);
 
   const renderIcon = () => {
@@ -49,15 +49,16 @@ export default function AttachmentBlock({ icon, name = "Figma", context = "figma
         </div>
       </div>
 
-      {/* Remove button — gradient overlay, visible only on hover */}
-      <div
-        className="remove-button"
-        onClick={(e) => { e.stopPropagation(); onRemove && onRemove(); }}
-      >
-        <div className="close-icon" style={{ width: '16px', height: '16px' }}>
-          <CloseIcon />
+      {showRemove && (
+        <div
+          className="remove-button"
+          onClick={(e) => { e.stopPropagation(); onRemove && onRemove(); }}
+        >
+          <div className="close-icon">
+            <CloseIcon />
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

@@ -10,7 +10,7 @@
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-  gap: 4px;
+  gap: 2px; /* Aligned with Thread Options Menu */
   overflow: hidden;
   box-sizing: border-box;
   z-index: 100;
@@ -196,7 +196,7 @@ body.is-light-mode .section-label {
 }
 
 body.is-light-mode .mention-item-title {
-  color: var(--text-primary);
+  color: var(--text-tertiary);
 }
 
 body.is-light-mode .mention-item-subtitle {
@@ -205,7 +205,7 @@ body.is-light-mode .mention-item-subtitle {
 
 body.is-light-mode .mention-item:hover,
 body.is-light-mode .mention-item.highlighted {
-  background-color: var(--surface-secondary); /* Uni-state: Grey 100 */
+  background-color: var(--surface-tertiary);
 }
 
 body.is-light-mode .menu-item.active {

@@ -1,29 +1,106 @@
+/* ─── Composer ────────────────────────────────────────────────────────────── */
+/*
+ * DS token reference (↪ Semantic layer):
+ *
+ *   COMPOSER SHELL
+ *   bg               → Surface.secondary   (Dark #1D1E1E / Light #F5F3F1)
+ *   inset shadow     → inset -1px -2px 20px 0px rgba(77,77,77,0.08)
+ *   border idle      → Border.tertiary (1px)  (Dark #3B3633 / Light #DDD8D3)
+ *   border focus     → brand/primary/400 (2px) = #F36F1F
+ *   focus glow       → 0px 0px 3px rgba(110,44,1,1) + 0px 12px 34px rgba(154,62,2,0.26)
+ *   radius           → 20px (Figma spec: rounded-[20px])
+ *
+ *   CONTENT ROW
+ *   padding          → pt-3 px-3.5 pb-2  = 12px 14px 8px
+ *
+ *   CONTROLS ROW
+ *   padding          → pl-2 pr-5px pt-2.5 pb-2 = 10px 5px 8px 8px
+ *
+ *   MODEL TRIGGER
+ *   height           → h-8 = 32px
+ *   padding          → px-2 py-2 = 8px all
+ *   radius           → rounded-lg = Border.Radius.md = 8px
+ *   outline          → 0.60px solid Border.tertiary
+ *
+ *   SEND BUTTON
+ *   size idle        → w-8 h-8 = 32×32px
+ *   radius           → rounded-2xl = Border.Radius.3xl = 16px
+ *   icon idle        → bg-Icon-tertiary-muted, 12×16px, rotate 16deg, radius 0.6px
+ *   icon active      → bg-brand-primary-100 + outline-[0.40px] brand-primary-100
+ *
+ *   INPUT
+ *   text active      → Content.primary-default   (Dark #F4F5F5 / Light #272A2A)
+ *   placeholder      → Content.caption-default   (Dark #717A7A / Light #A1AAAA)
+ *
+ *   ICON BUTTONS (action-icon-btn, mic, cloud)
+ *   icon colour      → Icon.tertiary-muted        (Dark #C7C1BC / Light #C7C1BC)
+ *   hover bg         → Background.secondary-subtle-hover
+ *
+ *   MODEL SELECTOR LABEL
+ *   label            → Content.tertiary-ghost     (Dark #A39C96 / Light #A39C96)
+ *   hover bg         → Background.secondary-subtle-hover
+ *
+ *   SEND BUTTON
+ *   idle bg          → Surface.tertiary            (Dark #272A2A / Light #FAFAFA)
+ *   active bg        → brand/primary/400            (#F36F1F)
+ *   radius           → Border.Radius.2xl = 14px
+ *
+ *   DIVIDER
+ *   colour           → Border.tertiary              (Dark #3B3633 / Light #DDD8D3)
+ *
+ *   COMPOSER GLOW (Variant5)
+ *   outer glow       → Orange/800 = #6E2C01
+ *   drop shadow      → Orange/700 @ 26% = rgba(154,62,2,0.26)
+ *
+ *   COMPOSER ATTACHMENT CARDS (inner)
+ *   bg               → Surface.primary             (Dark #141616 / Light #FFFFFF)
+ *   border           → Border.secondary            (Dark #272A2A / Light #E4E7E7)
+ *   radius           → Border.Radius.2xl = 14px
+ *   inner well bg    → Surface.secondary           (Dark #1D1F1F / Light #F5F3F1)
+ *   inner well brd   → Background.secondary-bold-slected-hovered
+ *                      (Dark #333A3A / Light #E6E2DE)
+ *   inner well radius → Border.Radius.lg = 10px
+ *   label text       → Content.secondary-default   (Dark #A1AAAA / Light #7A736E)
+ *   context text     → Content.caption-default     (Dark #717A7A / Light #A1AAAA)
+ *   fade gradient    → Surface.primary → transparent
+ */
+
 .composer-ultimate-wrapper {
   display: flex;
   flex-direction: column;
   align-items: center;
   position: relative;
+  gap: 0;
+}
+
+.composer-ultimate-wrapper.has-attachments {
+  gap: 6px;                                      /* Figma: gap between attachments row and composer */
 }
 
 .composer-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0px;
-  gap: 0; /* Set to 0 per request */
+  padding: 0;
+  gap: 8px;                                      /* Figma: gap between content + controls rows — decreased 6px */
   width: 100%;
-  max-width: 684px; /* Final spec: 684px */
-  min-height: 111px;
-  background: #23211F; /* Grey 750 */
-  border: 1px solid #2E2A28; /* Grey 700 */
-  box-shadow: 0px 0px 0px 0px rgba(184, 76, 3, 0); 
-  border-radius: 24px;
+  max-width: 736px;                              /* Compact industrial width - Updated +24px */
+  min-height: 91px;                               /* Decreased by 12px from 103px */
+
+  background: var(--background-composer);               /* #181B1B in dark, surface-primary in light */
+  border: 1px solid var(--border-secondary-moderate);     /* Aligned with Sidebar border */
+  box-shadow: var(--shadow-composer);                    /* Very light shadow in light mode only */
+  border-radius: 20px;                           /* Figma: rounded-[20px] */
   box-sizing: border-box;
   position: relative;
   transition: all 0.2s ease;
   overflow: visible;
-  z-index: 10; /* Ensure on top of banner */
-  margin-bottom: 0; /* Stabilized for absolute banner */
+  z-index: 10;
+  margin-bottom: 0;
+}
+
+.has-attachments .composer-container {
+  min-height: 110px;                             /* Allow container to grow if text grows */
 }
 
 .composer-container.embedded-variant {
@@ -34,68 +111,102 @@
 
 .composer-container.highlighted,
 .composer-container:focus-within {
-  border: 2px solid #EF6F2B; /* Refined to 2px */
-  box-shadow: 0px 0px 2px rgba(25, 24, 23, 0.94), 
-              0px 8px 24px rgba(239, 111, 43, 0.12), 
-              inset 0px 2px 10px rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--composer-highlight-border);    /* Figma: #3B3633 */
+  box-shadow: var(--composer-highlight-shadow);          /* Figma: orange-brown glow */
 }
 
-
-
-/* Integrations Banner Light Mode Refined */
+/* ── Integrations Banner ─────────────────────────────────────────────────── */
 .integrations-banner {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  align-items: flex-end; /* Align all items to the bottom/text baseline */
-  padding: 32px 14px 12px; /* Top padding for overlap */
-  width: 100%; /* Match composer exactly */
+  align-items: flex-end;
+  padding: 32px 14px 12px;
+  width: 100%;
   box-sizing: border-box;
-  background: rgba(184, 76, 3, 0.08); /* Fallback */
-  border-radius: 0px 0px 24px 24px;
-  z-index: 5; 
+  background: rgba(184, 76, 3, 0.08);            /* brand/primary tint — contextual */
+  border-radius: 0 0 20px 20px;                 /* Match composer radius */
+  z-index: 5;
   position: relative;
 }
 
+/* ── Input + Attachment Group ────────────────────────────────────────────── */
 .composer-input-attachment-group {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 0px;
+  padding: 0;
   width: 100%;
   flex-grow: 1;
 }
 
+/* Figma: px-1.5 py-2.5 gap-2.5 — horizontal scroll strip with edge fades */
 .composer-attachments-row {
   display: flex;
   flex-direction: row;
-  align-items: flex-start;
-  padding: 12px 12px 3px;
-  gap: 8px;
+  align-items: center;
+  padding: 10px 6px;                             /* Figma: 10px 6px */
+  gap: 10px;                                     /* gap-2.5 = 10px */
   width: 100%;
+  height: 70px;                                  /* Figma: height 70px */
   box-sizing: border-box;
+  position: relative;                            /* anchor for fade gradients */
+  overflow: hidden;                              /* clip scroll + gradients */
+  isolation: isolate;
 }
 
+/* Right-edge fade (Rectangle 2) — Uses var(--surface-primary) for theme support */
+.composer-attachments-row::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 34px;                                   /* Figma: width 34px */
+  height: 70px;                                  /* Figma: height 70px */
+  background: linear-gradient(90deg, transparent, var(--surface-primary) 92.65%);
+  pointer-events: none;
+  z-index: 6;                                    /* Figma: z-index 6 */
+}
+
+/* Left-edge fade (Rectangle 3) — Uses var(--surface-primary) for theme support */
+.composer-attachments-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;                                   /* Figma: width 34px */
+  height: 70px;                                  /* Figma: height 70px */
+  background: linear-gradient(-90deg, transparent, var(--surface-primary) 92.65%);
+  pointer-events: none;
+  z-index: 7;                                    /* Figma: z-index 7 */
+}
+
+/* Figma: px-3.5 pt-3 pb-2 — content (textarea) row */
 .composer-input-wrapper {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: flex-start;
-  padding: 14px 14px 11px 15px;
+  padding: 12px 14px 5px;                        /* pt-3 pb decreased 3px */
   gap: 10px;
   width: 100%;
   box-sizing: border-box;
   flex-grow: 1;
 }
 
+.has-attachments .composer-input-wrapper {
+  padding: 10px 14px 8px;                        /* Figma: 10px top padding when attachments present */
+}
+
+/* ── Textarea ────────────────────────────────────────────────────────────── */
 .composer-input {
   width: 100%;
   min-height: 24px;
-  font-family: 'Inter', sans-serif;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
-  color: #D0CBC8; /* Grey 200 */
+  font-family: 'Inter', sans-serif;              /* Font.Family.Body */
+  font-weight: 400;                              /* Font.Weight.Regular */
+  font-size: 16px;                               /* Font.Size.16 */
+  line-height: 24px;                             /* Font.LineHeight.normal ≈ 1.5 */
+  color: var(--text-primary);                    /* Content.primary-default */
   background: transparent;
   border: none;
   outline: none;
@@ -104,15 +215,17 @@
 }
 
 .composer-input::placeholder {
-  color: #5C5652; /* Grey 600 - Next darker */
+  color: var(--content-secondary-muted);               /* Figma: #6A6969 */
 }
 
+/* ── Controls row ─────────────────────────────────────────────────────── */
+/* Figma Default: padding: 10px 5px 8px 9px */
 .composer-controls {
   display: flex;
   flex-direction: row;
   justify-content: flex-end;
   align-items: flex-end;
-  padding: 12px;
+  padding: 10px 8px 8px 9px;                     /* Figma: r8 (increased from 5) */
   gap: 10px;
   width: 100%;
   box-sizing: border-box;
@@ -122,7 +235,8 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
+  padding: 0 0 0 2px;                            /* Figma: 0px 0px 0px 2px */
   gap: 10px;
   width: 100%;
 }
@@ -131,44 +245,48 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 10px;
+  gap: 2px;                                      /* Figma: gap between tools-group and model = 2px */
 }
 
 .action-tools-group {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 4px;
+  gap: 4px;                                      /* Spacing.Scales.4 */
 }
 
+/* ── Icon buttons (attachment, cloud, sliders) ───────────────────────────── */
+/* Figma Default: w=28px h=28px p=6px border-radius=12px */
 .action-icon-btn {
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
   padding: 6px;
-  width: 30px;
-  height: 30px;
-  border-radius: 14px;
+  width: 28px;                                   /* Figma exact: 28px */
+  height: 28px;                                  /* Figma exact: 28px */
+  border-radius: 12px;                           /* Border.Radius.xl */
   background: transparent;
   border: none;
   cursor: pointer;
-  transition: background 0.2s;
-  color: #9A938F; /* Next lighter token (Grey 400) */
+  transition: background 0.2s ease;
+  color: var(--text-faint);                      /* Icon stroke #C7C1BC */
 }
 
 .action-icon-btn:hover,
 .action-icon-btn.active {
-  background: #2E2A28; /* Grey 700 - Unified industrial active/hover state */
+  background: var(--background-tertiary-subtle-hover);
 }
 
+/* ── Divider ─────────────────────────────────────────────────────────────── */
+/* Figma Default: no divider between action tools and model trigger */
 .controls-divider {
-  width: 0px;
-  height: 14px;
-  border: 0.8px solid #2E2A28; /* Grey 700 - Lighter for dark mode visibility */
-  margin: 0 6px;
+  display: none;
 }
 
+/* ── Model selector ──────────────────────────────────────────────────────── */
+/* Figma Default: padding 9px 8px | height 28px | border-radius 9px */
+/* Note: height is 28px NOT 32px — matches action icon button height */
 .model-menu-wrapper {
   position: relative;
 }
@@ -177,36 +295,36 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 5px 8px;
+  padding: 9px 8px;                              /* Figma: 9px 8px */
   gap: 4px;
-  height: 28px;
+  height: 28px;                                  /* Figma: 28px — same row as action icons */
   background: transparent;
-  border-radius: 14px;
+  border-radius: 12px;                           /* Border.Radius.xl = 12px */
   border: none;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s ease;
   box-sizing: border-box;
 }
 
-.model-menu-trigger.active {
-  background: #2E2A28; /* Grey 700 */
-}
-
+.model-menu-trigger.active,
 .model-menu-trigger:hover {
-  background: rgba(44, 43, 43, 0.5);
+  background: var(--background-tertiary-subtle-hover);
 }
 
+/* Figma: Inter 400 / 14px / 140% line-height / letter-spacing -0.2px / #A39C96 */
 .model-menu-label {
   font-family: 'Inter', sans-serif;
   font-weight: 400;
   font-size: 14px;
-  line-height: 18px;
-  color: #7A736F; /* Grey 500 */
+  line-height: 140%;                             /* Figma: line-height 140% = 19.6px */
+  letter-spacing: -0.2px;
+  color: var(--text-faint);                      /* #A39C96 = Content.tertiary-subtle */
 }
 
+/* ── Popovers ────────────────────────────────────────────────────────────── */
 .composer-model-popover {
   position: absolute;
-  left: 0; /* Aligned to left edge of trigger button */
+  left: 0;
   bottom: calc(100% + 12px);
   z-index: 50;
   animation: popover-reveal 0.15s cubic-bezier(0, 0, 0.2, 1) forwards;
@@ -223,163 +341,139 @@
 .composer-mentions-popover {
   position: absolute;
   left: 14px;
-  bottom: calc(100% - 12px); 
+  bottom: calc(100% - 12px);
   z-index: 60;
   animation: popover-appear 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 @keyframes popover-appear {
-  0% { 
-    transform: translateY(8px); 
-    opacity: 0; 
-  }
-  100% { 
-    transform: translateY(0); 
-    opacity: 1; 
-  }
+  0%  { transform: translateY(8px); opacity: 0; }
+  100%{ transform: translateY(0);   opacity: 1; }
 }
 
+/* ── Controls right (mic + send) ─────────────────────────────────────────── */
 .controls-right-group {
   display: flex;
   flex-direction: row;
   justify-content: flex-end;
   align-items: center;
-  gap: 6px;
+  gap: 8px;                                      /* Figma: gap-2 = 8px */
 }
 
+/* Figma Default: w=28px h=28px p=6px border-radius=12px */
 .mic-btn-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 6px;
-  width: 30px;
-  height: 30px;
+  width: 28px;                                   /* Figma exact: 28px */
+  height: 28px;                                  /* Figma exact: 28px */
   background: transparent;
   border: none;
-  border-radius: 14px;
+  border-radius: 12px;                           /* Border.Radius.xl */
   cursor: pointer;
+  color: var(--text-faint);                      /* Icon stroke #C7C1BC */
+  transition: background 0.15s ease;
 }
 
 .mic-btn-wrapper:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--background-tertiary-subtle-hover);
 }
 
+/* ── Send button ─────────────────────────────────────────────────────────── */
+/*
+ * Figma Default (notActive):
+ *   size:    34×34px
+ *   padding: 12px 11px 12px 8px  (r:11 l:8 — icon offset right of centre)
+ *   bg:      #272A2A = Surface.tertiary
+ *   radius:  14px = Border.Radius.2xl
+ *   icon:    12.18×15.84px, bg #57514D, radius 0.6px, rotate(16deg)
+ */
 .send-btn-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0;
-  width: 30px;
-  height: 30px;
-  background: #521E01;
-  border-radius: 14px;
+  padding: 12px 11px 12px 8px;                   /* Figma exact: right 11px, left 8px */
+  width: 32px;                                   /* Figma: 32px */
+  height: 32px;                                  /* Figma: 32px */
+  background: #272A2A;                           /* Figma: composer send bg (Surface.tertiary) */
+  border-radius: 14px;                           /* Border.Radius.2xl = 14px */
   border: none;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background 0.2s ease;
   box-sizing: border-box;
 }
 
 .send-btn-wrapper.active {
-  background: #E86103;
+  background: var(--orange-400);                 /* brand/primary/400 = #F36F1F */
 }
 
+/* ── Ghost text (autocomplete preview) ───────────────────────────────────── */
 .ghost-text-mirror {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  top: 0; left: 0; right: 0; bottom: 0;
   pointer-events: none;
   white-space: pre-wrap;
   word-wrap: break-word;
-  color: transparent !important; /* Ensure user text in mirror is always invisible */
+  color: transparent !important;
   font-family: 'Inter', sans-serif;
   font-size: 16px;
   line-height: 24px;
   box-sizing: border-box;
   overflow: hidden;
   text-align: left;
-  padding: 0; /* Align with composer-input */
+  padding: 0;
 }
 
+/* DS: Content.caption-default → #717A7A dark */
 .ghost-suggestion {
-  color: #5C5652; /* Grey 600 */
+  color: var(--text-muted);                      /* Content.caption-default */
   opacity: 1;
 }
 
+/* ── Light mode ──────────────────────────────────────────────────────────── */
+/* Semantic vars handle most of it; the following cover non-variable specifics */
+
 body.is-light-mode .ghost-suggestion {
-  color: #B8B2AE;
+  color: var(--text-muted);                      /* Content.caption-default light = #A1AAAA */
 }
 
-/* Light Mode Overrides */
 body.is-light-mode .composer-container {
-  background: #F5F5F5;
-  border: 1px solid #D9D5D2; /* Grey 150 */
-  box-shadow: 0px 5px 10px rgba(231, 198, 183, 0.3); /* Prominent industrial shadow */
+  box-shadow: none;                               /* Default light: no shadow */
 }
 
 body.is-light-mode .composer-container.highlighted,
 body.is-light-mode .composer-container:focus-within {
-  border: 2px solid #EF6F2B;
-  box-shadow: 0px 0px 2px rgba(238, 238, 238, 0.94), 
-              0px 5px 10px rgba(231, 198, 183, 0.5), 
-              inset 0px 2px 10px rgba(255, 255, 255, 0.6);
-}
-
-body.is-light-mode .composer-input {
-  color: #161515;
-}
-
-body.is-light-mode .composer-input::placeholder {
-  color: #B8B2AE;
-}
-
-body.is-light-mode .action-icon-btn svg,
-body.is-light-mode .action-icon-btn {
-  color: #2E2A28; /* Next darker token (Grey 700) */
+  border: 2px solid var(--orange-400);
+  box-shadow:
+    0px 0px 3px rgba(110, 44, 1, 0.5),
+    0px 12px 34px rgba(154, 62, 2, 0.18);
 }
 
 body.is-light-mode .action-icon-btn:hover,
 body.is-light-mode .action-icon-btn.active {
-  background: #EFEDEC; /* Grey 50 */
+  background: var(--warm-grey-50);
 }
 
-/* Specific subtle active state to match Model Selector trigger */
-body.is-light-mode .action-icon-btn.active {
-  background: rgba(0, 0, 0, 0.04);
-}
-
-body.is-light-mode .controls-divider {
-  border-color: #D9D5D2; /* Grey 150 - Darker for light mode visibility */
-}
-
-body.is-light-mode .model-menu-label {
-  color: #9A938F;
-}
-
-body.is-light-mode .model-menu-trigger:hover {
-  background: #EFEDEC; /* Grey 50 */
-}
-
+body.is-light-mode .model-menu-trigger:hover,
 body.is-light-mode .model-menu-trigger.active {
-  background: rgba(0, 0, 0, 0.04);
-}
-
-body.is-light-mode .mic-btn-wrapper {
-  color: #A4A4A4;
+  background: var(--warm-grey-50);
 }
 
 body.is-light-mode .mic-btn-wrapper:hover {
-  background: #EFEDEC; /* Grey 50 */
+  background: var(--warm-grey-50);
 }
 
+/* Light: send idle = brand/primary/50 tint (warm light surface) */
 body.is-light-mode .send-btn-wrapper {
-  background: #F7E0D6;
-  color: #B84C03;
+  background: var(--orange-50);                  /* brand/primary/50 = #FFE9DD */
+  color: var(--orange-600);                      /* brand/primary/600 */
 }
 
 body.is-light-mode .send-btn-wrapper.active {
-  background: #EF6F2B;
-  border: 1px solid #E7C6B7;
-  box-shadow: inset 0px 1px 0px rgba(255, 255, 255, 0.25), 0px 1px 2px rgba(0, 0, 0, 0.08);
+  background: var(--orange-400);                 /* brand/primary/400 */
+  border: 1px solid var(--orange-200);           /* brand/primary/200 */
+  box-shadow:
+    inset 0px 1px 0px rgba(255, 255, 255, 0.25),
+    0px 1px 2px rgba(0, 0, 0, 0.08);
 }

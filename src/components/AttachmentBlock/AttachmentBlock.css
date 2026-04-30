@@ -1,46 +1,66 @@
+/* ─── AttachmentBlock ─────────────────────────────────────────────────────── */
+/*
+ * DS token reference (Figma-exact):
+ *   Card bg         → Surface.primary    (Dark #141516 / Light #FFFFFF)
+ *   Card border     → Border.secondary   (0.80px, Dark #272A2A / Light #E4E7E7)
+ *   Card radius     → Border.Radius.3xl  = 16px (rounded-2xl)
+ *   Card padding    → p-1.5 = 6px
+ *   Card gap        → gap-1.5 = 6px
+ *   Card shadow     → 0px 4px 8px rgba(28,28,28,0.12)
+ *   Card width      → w-36 = 144px
+ *   Well bg         → Surface.secondary  (Dark #1D1E1E / Light #F5F3F1)
+ *   Well border     → Border.tertiary-ghost 0.40px (Dark #333A3A)
+ *   Well radius     → rounded-[10px] = Border.Radius.lg = 10px
+ *   Well size       → w-9 h-9 = 36×36px
+ *   Well padding    → p-0.5 = 2px
+ *   Title text      → Content.secondary-default / Roboto Flex 400 12px / leading-4
+ *   URL text        → Content.caption-default   / Roboto Flex 400 12px / leading-4
+ *   Remove gradient → Surface.primary → transparent
+ */
+
 .attachment-block {
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 6px;
-  gap: 6px;
+  padding: 6px;                                    /* p-1.5 */
+  gap: 8px;                                        /* Increased gap slightly for larger block */
 
   position: relative;
-  /* required for absolute remove-button overlay */
-  width: 161px; /* Increased by 4px more */
-  height: 56px; /* Increased by 4px more */
+  width: 159px;                                    /* 155px + 4px */
+  height: 58px;                                    /* 54px + 4px */
 
-  background: var(--surface-secondary); /* Grey 800 - Matching Close Button Area */
-  border: 0.8px solid var(--border-subtle); /* Grey 700 */
-  box-shadow: 0px 4px 8px rgba(15, 15, 16, 0.12);
-  border-radius: 18px;
+  background: var(--surface-primary);              /* Surface.primary */
+  border: 0.8px solid var(--border-faint);         /* Border.secondary 0.8px */
+  box-shadow: none;
+  border-radius: 14px;                             /* Border.Radius.2xl = 14px */
   box-sizing: border-box;
-  overflow: hidden;
+  overflow: visible;                               /* Allow floating close button to overflow */
   flex-shrink: 0;
+  transition: box-shadow 0.15s ease;
 }
 
 .attachment-block:hover {
-  box-shadow: 0px 4px 4px rgba(15, 15, 16, 0.12);
+  box-shadow: 0px 4px 8px rgba(28, 28, 28, 0.12);
   isolation: isolate;
 }
 
-/* 40×40 icon well */
+/* 42×42 icon well (38×38 + 4px) */
 .attached-item-visual {
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
   padding: 2px;
-  gap: 10px;
+  gap: 0;
 
-  width: 40px; /* Increased by 2px more */
-  height: 40px; /* Increased by 2px more */
+  width: 42px;                                     /* Figma 38px + 4px */
+  height: 42px;                                    /* Figma 38px + 4px */
   flex-shrink: 0;
   z-index: 0;
 
-  background: var(--surface-secondary); /* Next lighter: Grey 900 */
-  border: 0.4px solid var(--border-faint); /* Grey 800 */
-  border-radius: 12px;
+  background: var(--surface-secondary);            /* Surface.secondary */
+  border: 0.4px solid var(--border-faint);         /* Border.tertiary-ghost 0.4px */
+  border-radius: 10px;                             /* rounded-[10px] = Border.Radius.lg */
 }
 
 /* tool icon container */
@@ -48,11 +68,11 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 0px;
-  gap: 10px;
+  justify-content: center;
+  padding: 0;
 
-  width: 22px;
-  height: 22px;
+  width: 20px;                                     /* Figma: w-5 h-5 */
+  height: 20px;
   flex-shrink: 0;
 }
 
@@ -62,11 +82,10 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: 0px;
+  padding: 0;
   gap: 2px;
 
   flex: 1;
-  height: 35px;
   overflow: hidden;
   z-index: 1;
 }
@@ -76,20 +95,18 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 0px;
-  gap: 10px;
-
+  padding: 0;
   width: 100%;
-  height: 17px;
 }
 
+/* Figma: Roboto Flex 400 / 13px / 17px / #A1AAAA = Content.secondary-default */
 .attachment-title {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Roboto Flex', 'Roboto', sans-serif;
   font-style: normal;
-  font-weight: 500;
-  font-size: 13px;
-  line-height: 17px;
-  color: var(--text-secondary); /* Grey 200 */
+  font-weight: 400;
+  font-size: 13px;                                 /* Figma: 13px */
+  line-height: 17px;                               /* Figma: 17px = 131% */
+  color: var(--text-secondary);                    /* #A1AAAA Content.secondary-default */
 
   white-space: nowrap;
   overflow: hidden;
@@ -102,20 +119,19 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 0px;
-  gap: 10px;
-
-  width: 100%;
+  padding: 0;
+  width: 99px;                                     /* Figma: width 99px */
   height: 16px;
 }
 
+/* Figma: text-Content-caption-default text-xs font-normal font-['Roboto_Flex'] leading-4 */
 .attachment-url {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Roboto Flex', 'Roboto', sans-serif;
   font-style: normal;
   font-weight: 400;
-  font-size: 11px;
-  line-height: 16px;
-  color: var(--text-muted); /* Grey 500 */
+  font-size: 12px;                                 /* Figma: 12px */
+  line-height: 16px;                               /* Figma: 16px */
+  color: var(--text-faint);                        /* #717A7A Content.caption-default */
 
   white-space: nowrap;
   overflow: hidden;
@@ -123,75 +139,46 @@
   width: 100%;
 }
 
-/* Remove button — gradient overlay revealed on hover */
+/* Floating close button (16×16) — top: -5px, right: -5px */
 .remove-button {
   display: none;
   position: absolute;
-  width: 28px;
-  height: 48px;
-  right: 0px;
-  top: 0px;
-  z-index: 2;
+  width: 16px;                                     /* Figma: 16px */
+  height: 16px;                                    /* Figma: 16px */
+  right: -5px;                                     /* Figma: -5px */
+  top: -5px;                                       /* Figma: -5px */
+  z-index: 10;                                     /* Above everything */
 
-  flex-direction: row;
-  justify-content: flex-end;
-  align-items: flex-start;
-  padding: 6px 6px 0px 0px;
-  gap: 10px;
-
-  background: linear-gradient(270deg, var(--surface-secondary) 77.27%, rgba(24, 24, 27, 0) 100%);
-  border-radius: 0px 8px 8px 0px;
+  background: var(--surface-secondary);            /* #1D1F1F Surface.secondary */
+  border: 0.8px solid var(--border-faint);         /* #272A2A Border.secondary 0.8px */
+  border-radius: 12px;                             /* Circle */
+  
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background 0.1s ease;
 }
 
 .attachment-block:hover .remove-button {
   display: flex;
 }
 
-/* 16×16 close X icon */
+.remove-button:hover {
+  background: var(--surface-tertiary);           /* #272A2A Surface.tertiary */
+}
+
+/* Internal close icon alignment */
 .close-icon {
-  width: 16px;
-  height: 16px;
+  width: 12px;                                     /* Figma vector box: 12px */
+  height: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  cursor: pointer;
-  color: var(--text-muted);
-  transition: color 0.1s;
+  color: var(--text-faint);                      /* #C7C1BC Icon stroke */
 }
 
 .close-icon:hover {
-  color: var(--text-tertiary);
-}
-
-/* Light Mode Overrides */
-body.is-light-mode .attachment-block {
-  background: var(--surface-primary); /* Permanent Hover state (Grey 50) */
-  border: 0.8px solid var(--border-subtle); /* Grey 150 */
-  box-shadow: 0px 4px 8px rgba(15, 15, 16, 0.04); /* Decreased opacity as requested */
-}
-
-body.is-light-mode .attached-item-visual {
-  background: var(--surface-primary); /* Grey 25 - Lightened */
-  border: 0.4px solid var(--border-subtle); /* Grey 150 */
-}
-
-body.is-light-mode .attachment-title {
-  color: var(--text-primary); /* Grey 900 */
-}
-
-body.is-light-mode .attachment-url {
-  color: var(--text-faint); /* Grey 400 */
-}
-
-body.is-light-mode .remove-button {
-  background: linear-gradient(270deg, var(--surface-primary) 77.27%, rgba(228, 228, 231, 0) 100%);
-}
-
-body.is-light-mode .close-icon {
-  color: var(--text-faint);
-}
-
-body.is-light-mode .close-icon:hover {
-  color: var(--text-tertiary);
+  color: var(--text-secondary);                 /* Icon.secondary-selected */
 }

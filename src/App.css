@@ -1,17 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 
 html, body {
-  background-color: var(--surface-secondary); /* Grey 900 */
+  /* Surface.primary: Dark #141616 / Light #FFFFFF */
+  background-color: var(--surface-primary);
   margin: 0;
   padding: 0;
   font-family: 'Inter', sans-serif;
-  color: var(--text-primary); /* Grey 25 */
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-body.is-light-mode {
-  background-color: var(--surface-primary);
   color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 body.is-light-mode .top-header h1 {
@@ -239,7 +235,7 @@ body.is-light-mode .copy-btn-icon:hover {
 
 /* Full Width Showcase (Home Page) */
 .main-content.is-full-width .item-preview-fullscreen {
-  height: calc(100vh - 60px);
+  height: 100vh;
   padding: 0;
   align-items: flex-start;
   overflow: visible; /* Prevents clipping of sidebar hover boxes */

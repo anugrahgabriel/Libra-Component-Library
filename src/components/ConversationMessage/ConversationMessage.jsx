@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Pencil, Copy, FileText, Video, PenTool } from 'lucide-react';
-import BubbleAttachment from '../BubbleAttachment/BubbleAttachment';
+import { PenLine, Copy, FileText, Video, PenTool } from 'lucide-react';
+import AttachmentBlock from '../AttachmentBlock/AttachmentBlock';
 import './ConversationMessage.css';
 
 const ConversationMessage = ({ text = "Please summarize my agent project", hasAttachments = true, isEntering = false }) => {
@@ -16,19 +16,20 @@ const ConversationMessage = ({ text = "Please summarize my agent project", hasAt
       <div className="bubble-plus-attachments">
          {hasAttachments && (
            <div 
-             className={`bubble-attachments-row ${isExpanded ? 'expanded' : 'grouped'}`}
+             className={`bubble-attachments-stack ${isExpanded ? 'is-expanded' : 'is-grouped'}`}
              onClick={() => setIsExpanded(!isExpanded)}
-             title="Click to toggle group/expand"
+             style={{ cursor: 'pointer' }}
            >
-             <div className="attachment-container-grouped">
-               <BubbleAttachment context="docs.google.com..." />
+             <div className="attachment-layer layer-3">
+               <AttachmentBlock name="Reference docs" context="google.com" showRemove={false} />
              </div>
-             <div className="attachment-container-grouped-offset">
-               <BubbleAttachment context="meet.google.com..." />
+             <div className="attachment-layer layer-1">
+               <AttachmentBlock name="Design project" context="figma.com" showRemove={false} />
              </div>
-             <div className="attachment-container-grouped-offset-double">
-               <BubbleAttachment context="figma.com/desi..." />
+             <div className="attachment-layer layer-2">
+               <AttachmentBlock name="Agent automation" context="figma.com" showRemove={false} />
              </div>
+             <div className={`attachment-fadeout ${isExpanded ? 'is-hidden' : ''}`} />
            </div>
          )}
          <div className="message-bubble">
@@ -40,7 +41,7 @@ const ConversationMessage = ({ text = "Please summarize my agent project", hasAt
 
       <div className={`bubble-actions ${isHovered ? 'visible' : ''}`}>
          <div className="bubble-action-icon-box" title="Edit">
-            <Pencil size={14} color="var(--text-muted)" />
+            <PenLine size={14} color="var(--text-muted)" />
          </div>
          <div className="bubble-action-icon-box" title="Copy">
             <Copy size={14} color="var(--text-muted)" />

@@ -70,7 +70,7 @@ const REVERSE_SEQUENCE = [
 
 const FULL_SEQUENCE = [...BUILD_SEQUENCE, ...REVERSE_SEQUENCE];
 
-const ConstellationAnimator = ({ color }) => {
+const ConstellationAnimator = ({ color, size = 20 }) => {
   const [lineStates, setLineStates] = useState(() =>
     LINES.map((l) => ({ offset: l.d, trans: 'none' }))
   );
@@ -119,7 +119,7 @@ const ConstellationAnimator = ({ color }) => {
   }, []);
 
   return (
-    <svg viewBox="0 0 27 27" width="20" height="20" style={{ overflow: 'visible' }}>
+    <svg viewBox="0 0 27 27" width={size} height={size} style={{ overflow: 'visible' }}>
       <g>
         {LINES.map((l, i) => (
           <line
@@ -153,21 +153,22 @@ const ConstellationAnimator = ({ color }) => {
   );
 };
 
-export const ConstellationIcon = ({ state = 'searching', isDone = false, className = '' }) => {
-  const iconColor = 'var(--red-50)';
-  if (!isDone) return <ConstellationAnimator color={iconColor} />;
+export const ConstellationIcon = ({ state = 'searching', isDone = false, isStart = false, className = '', size = 20 }) => {
+  const iconColor = (isDone || isStart) ? '#FFE7D9' : 'var(--red-50)'; // Light cream for contrast on orange bg
+
+  if (!isDone && !isStart) return <ConstellationAnimator color={iconColor} size={size} />;
+  
   return (
-    <svg viewBox="0 0 27 27" className={`constellation-svg is-done ${className}`} width="20" height="20" style={{ overflow: 'visible' }}>
+    <svg viewBox="0 0 27 27" className={`constellation-svg ${isDone ? 'is-done' : ''} ${className}`} width={size} height={size} style={{ overflow: 'visible' }}>
       <g>
         {LINES.map((l, i) => (
           <line key={i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2}
-            stroke={iconColor} strokeWidth="1.4" strokeLinecap="round"
-            strokeDasharray={l.d} strokeDashoffset={0} />
+            stroke={iconColor} strokeWidth="1.4" strokeLinecap="round" />
         ))}
       </g>
       <g>
         {DOTS.map((d, i) => (
-          <circle key={i} cx={d.x} cy={d.y} r="1.0" fill={iconColor} />
+          <circle key={i} cx={d.x} cy={d.y} r="1.2" fill={iconColor} />
         ))}
       </g>
     </svg>

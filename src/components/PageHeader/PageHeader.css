@@ -1,0 +1,26 @@
+.page-header-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 32px 70px 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.page-title-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-main-title {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+  text-align: left;
+  letter-spacing: -2px;
+  line-height: 1.2;
+}

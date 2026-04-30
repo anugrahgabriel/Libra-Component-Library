@@ -1,0 +1,77 @@
+{
+  "none": {
+    "$type": "string",
+    "$value": "none",
+    "$extensions": {
+      "com.figma.variableId": "VariableID:210:851",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.type": "string",
+      "com.figma.isOverride": true
+    }
+  },
+  "sm": {
+    "$type": "string",
+    "$value": "subtle drop shadow",
+    "$extensions": {
+      "com.figma.variableId": "VariableID:210:852",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.type": "string",
+      "com.figma.isOverride": true
+    }
+  },
+  "md": {
+    "$type": "string",
+    "$value": "standard elevation",
+    "$extensions": {
+      "com.figma.variableId": "VariableID:210:853",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.type": "string",
+      "com.figma.isOverride": true
+    }
+  },
+  "lg": {
+    "$type": "string",
+    "$value": "prominent cards",
+    "$extensions": {
+      "com.figma.variableId": "VariableID:210:854",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.type": "string",
+      "com.figma.isOverride": true
+    }
+  },
+  "xl": {
+    "$type": "string",
+    "$value": "modals/dialogs",
+    "$extensions": {
+      "com.figma.variableId": "VariableID:210:855",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.type": "string",
+      "com.figma.isOverride": true
+    }
+  },
+  "inner": {
+    "$type": "string",
+    "$value": "inset shadows",
+    "$extensions": {
+      "com.figma.variableId": "VariableID:210:856",
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.type": "string",
+      "com.figma.isOverride": true
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "Mode 1"
+  }
+}

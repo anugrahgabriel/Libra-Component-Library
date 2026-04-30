@@ -5,7 +5,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0px 0px 1px;
-  width: 684px; /* Synchronized with Composer width */
+  width: 760px; /* Match Composer max-width (760px) */
   height: auto;
   box-sizing: border-box;
   margin: 0 auto;
@@ -16,7 +16,7 @@
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  padding: 10px 10px 28px 8px; /* Matching pl-2 pr-2.5 pt-2.5 pb-7 (8, 10, 10, 28) */
+  padding: 10px 0px 28px 0px;                     /* Removed horizontal padding to match composer width */
   gap: 20px;
   width: 100%;
   flex: 1;
@@ -36,6 +36,11 @@
   align-items: center;
 }
 
+.conversation-message-container {
+  padding-right: 8px;
+  box-sizing: border-box;
+}
+
 /* AI Response */
 .ai-response-block {
   display: flex;
@@ -45,6 +50,8 @@
   gap: 8px; /* gap-2 */
   width: 100%;
   align-self: stretch;
+  padding-left: 12px;                            /* Added left padding per request */
+  box-sizing: border-box;
 }
 
 .ai-content-block-header {
@@ -104,12 +111,20 @@
 }
 
 .ai-action-icon-box {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+.ai-action-icon-box:hover {
+  background: var(--background-tertiary-subtle-hover);
 }
 
 /* Shimmer Override */

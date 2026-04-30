@@ -1,0 +1,451 @@
+.integrations-page-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 70px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* --- GRID VIEW --- */
+.integrations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+.tool-connect-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 12px 12px 16px 12px; /* 16px bottom to match 12px right visual gap */
+  gap: 40px;
+  width: 100%;
+  height: 204px;
+  background: rgba(24, 27, 27, 0.4);
+  border: 1px solid rgba(31, 34, 34, 0.4);
+  border-radius: var(--radius-xl);
+  box-sizing: border-box;
+  position: relative;
+  transition: background 0.2s ease;
+  cursor: pointer;
+}
+
+.tool-connect-card:hover {
+  background: var(--background-secondary-subtle-hover);
+}
+
+.tool-card-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px; /* Reverted: Gap between title and desc */
+  width: 100%;
+}
+
+.tool-card-about {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px; /* Reverted: Gap between icon and title */
+}
+
+.tool-icon-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  background: #161616;
+  border: 0.4px solid #232222;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.tool-icon-img {
+  width: 16px;
+  height: 16px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.tool-icon-img.figma    { background-color: #F24E1E; }
+.tool-icon-img.facebook { background-color: #1877F2; }
+.tool-icon-img.github   { background-color: #FFFFFF; border-radius: 50%; }
+.tool-icon-img.slack    { background-color: #4A154B; }
+.tool-icon-img.gmail    { background-color: #EA4335; }
+
+.tool-card-title {
+  font-family: 'Roboto Flex', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #AFAFAF;
+  margin: 0;
+}
+
+.tool-card-desc {
+  font-family: 'Roboto Flex', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 18px;
+  color: #575757;
+  margin: 0;
+  text-align: left;
+}
+
+.tool-info-icon {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  opacity: 0; /* Hidden by default */
+  transition: opacity 0.2s ease;
+}
+
+.tool-connect-card:hover .tool-info-icon,
+.tool-connect-card-list:hover .tool-info-icon {
+  opacity: 1; /* Shown on hover */
+}
+
+.tool-connect-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 12px;
+  height: 32px;
+  background: #1A1A1A;
+  border: 0.8px solid #292929;
+  border-radius: 8px;
+  color: #7B7A7A;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.tool-connect-card:hover .tool-connect-btn,
+.tool-connect-card-list:hover .tool-connect-btn {
+  background: #252525;
+  color: var(--text-primary);
+}
+
+/* --- LIST VIEW --- */
+.integrations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.tool-connect-card-list {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center; /* Center-align both sides on same baseline */
+  padding: 12px;
+  width: 100%;
+  height: auto;
+  background: rgba(24, 27, 27, 0.4);
+  border: 1px solid rgba(31, 34, 34, 0.4);
+  border-radius: 12px;
+  transition: background 0.2s ease;
+  cursor: pointer;
+}
+
+.tool-connect-card-list:hover {
+  background: var(--background-secondary-subtle-hover);
+}
+
+.tool-card-list-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px; /* Reverted gap between title row and desc */
+  flex: 1;
+}
+
+.tool-card-list-top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px; /* Reverted gap between icon and title */
+}
+
+.tool-card-list-right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  align-self: flex-end;
+}
+
+/* Light Mode Overrides */
+body.is-light-mode .tool-connect-card,
+body.is-light-mode .tool-connect-card-list {
+  background: rgba(244, 244, 245, 0.4);
+  border-color: rgba(228, 228, 231, 0.4);
+}
+
+body.is-light-mode .tool-connect-card:hover,
+body.is-light-mode .tool-connect-card-list:hover {
+  background: var(--surface-secondary);
+}
+
+body.is-light-mode .tool-icon-box {
+  background: var(--surface-secondary);
+  border-color: var(--border-subtle);
+}
+
+body.is-light-mode .tool-card-title {
+  color: var(--text-primary);
+}
+
+body.is-light-mode .tool-card-desc {
+  color: var(--text-muted);
+}
+
+body.is-light-mode .tool-connect-btn {
+  background: var(--surface-secondary);
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+}
+
+body.is-light-mode .tool-info-icon svg {
+  stroke: var(--text-muted);
+}
+
+/* Metric stabilization for grid actions */
+.tool-connect-card .tool-card-actions {
+  margin: 0 !important;
+  padding: 0 !important;
+  align-items: center !important;
+}
+
+.tool-connect-card .tool-connect-btn {
+  margin: 0 !important;
+}
+
+/* ================================================
+   LIST VIEW — Pixel-perfect Figma spec
+   ================================================ */
+
+/* Card */
+.tool-connect-card-list {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+  padding: 14px 12px !important;
+  gap: 32px !important;
+  width: 100% !important;
+  height: 82px !important;
+  background: rgba(24, 27, 27, 0.4) !important;
+  border: 1px solid rgba(31, 34, 34, 0.4) !important;
+  border-radius: 8px !important;
+  transition: background 0.2s ease !important;
+  cursor: pointer !important;
+}
+
+.tool-connect-card-list:hover {
+  background: var(--background-secondary-subtle-hover) !important;
+}
+
+/* Left: Details column */
+.list-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  gap: 8px;
+  width: 459px;
+  height: 58px;
+  flex-shrink: 0;
+}
+
+/* About: icon + title row */
+.list-about {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0;
+  gap: 8px;
+  height: 32px;
+}
+
+/* Right: Actions row */
+.list-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 2px 0;
+  gap: 10px;
+  width: 96px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+/* Info icon — hidden until hover */
+.tool-connect-card-list .tool-info-icon {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.tool-connect-card-list:hover .tool-info-icon {
+  opacity: 1;
+}
+
+/* Connect button */
+.list-connect-btn {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 6px;
+  width: 70px;
+  height: 28px;
+  background: #1B1B1B;
+  border: 0.8px solid #2A2A2A;
+  border-radius: 6px;
+  font-family: 'Roboto Flex', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: #909090;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.tool-connect-card-list:hover .list-connect-btn {
+  background: #252525;
+  color: var(--text-primary);
+}
+
+/* Grid card connect button hover (using list-connect-btn class) */
+.tool-connect-card:hover .list-connect-btn {
+  background: #252525;
+  color: var(--text-primary);
+}
+
+/* Grid card: info icon same hover reveal */
+.tool-connect-card .tool-info-icon {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.tool-connect-card:hover .tool-info-icon {
+  opacity: 1;
+}
+
+/* Fix grid actions: ensure row layout with proper spacing */
+.tool-connect-card .tool-card-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  position: static !important;
+}
+
+.tool-connect-card .tool-info-icon {
+  position: static !important;
+  flex-shrink: 0;
+}
+
+/* List view: increase top padding by 2px more */
+.tool-connect-card-list {
+  padding: 16px 12px 14px 12px !important;
+}
+
+/* Strip connect button default bg */
+.list-connect-btn {
+  background: transparent !important;
+  border: none !important;
+}
+
+.tool-connect-card:hover .list-connect-btn,
+.tool-connect-card-list:hover .list-connect-btn {
+  background: #1B1B1B !important;
+  border: 0.8px solid #2A2A2A !important;
+}
+
+/* Restore connect button default border */
+.list-connect-btn {
+  background: transparent !important;
+  border: 0.8px solid #2A2A2A !important;
+}
+
+/* List view: right padding matches bottom padding (14px) */
+.tool-connect-card-list {
+  padding: 16px 14px 14px 12px !important;
+}
+
+/* List view: reduce right padding to match bottom, increase button by 2px */
+.tool-connect-card-list {
+  padding: 16px 12px 14px 12px !important;
+}
+
+.list-connect-btn {
+  width: 72px !important;
+  height: 30px !important;
+}
+
+/* Let details grow to fill available space, pushing actions flush right */
+.list-details {
+  flex: 1 !important;
+  width: auto !important;
+}
+
+.tool-connect-card-list {
+  gap: 0 !important;
+}
+
+.list-actions {
+  margin-left: auto !important;
+  width: auto !important;
+}
+
+/* List view: top padding +4px (16 → 20px) */
+.tool-connect-card-list {
+  padding: 20px 12px 14px 12px !important;
+}
+
+/* 2px extra gap above the icon/about row in list view */
+.tool-connect-card-list .list-about {
+  margin-top: 2px;
+}
+
+/* Responsive stabilization and truncation */
+
+.tool-connect-card-list .tool-card-desc {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: block !important;
+  min-width: 0 !important;
+}
+
+.list-details {
+  min-width: 0 !important; /* Required for child truncation to work */
+}
+
+/* --- RESPONSIVE GRID BEHAVIOR --- */
+@media (max-width: 1200px) {
+  .integrations-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 800px) {
+  .integrations-grid {
+    grid-template-columns: repeat(1, 1fr) !important;
+  }
+  
+  .integrations-page-body {
+    padding: 20px 24px !important;
+  }
+}

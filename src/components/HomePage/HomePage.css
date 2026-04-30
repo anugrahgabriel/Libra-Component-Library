@@ -7,18 +7,6 @@
     background: transparent;
 }
 
-/* Ambient flickering grid behind composer */
-.home-flicker-bg {
-    position: absolute;
-    top: calc(50% - 294px); /* Moved up 6px */
-    left: calc(50% - 324px); /* Moved 6px left */
-    width: 676px;
-    height: 320px;
-    pointer-events: none;
-    mask-image: radial-gradient(ellipse 70% 55% at 50% 45%, black 5%, transparent 70%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 45%, black 5%, transparent 70%);
-    z-index: 0;
-}
 
 .home-sidebar-section {
     width: fit-content; /* Allow outer section to hug the sidebar component */
@@ -26,56 +14,160 @@
     flex-shrink: 0;
     border-right: none;
     background: transparent; /* Move the specific color back to the component */
-    padding: 4px; /* Set to 4px all around per request */
+    padding: 0; /* Cover full height edge-to-edge */
     box-sizing: border-box;
     overflow: visible; /* Prevent clipping of popovers */
 }
 
 .home-page-container {
     flex-grow: 1;
-    height: 100vh; /* Explicit 100vh */
+    height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: center; /* Centers composer in the viewport */
     background: transparent;
-    padding: 0 40px;
+    padding: 0 16px; /* Decreased from 20px to 16px */
     box-sizing: border-box;
     overflow-y: auto;
-    position: relative; /* Anchor for absolute FlickeringGrid */
+    position: relative;
 }
 
 .home-page-content {
     display: flex;
     flex-direction: column;
-    align-items: center;
     width: 100%;
-    max-width: 664px; /* Decreased by 20px per request */
+    height: 100%;
+    padding: 60px 40px; /* Measured industrial padding */
+    box-sizing: border-box;
+}
+
+.home-page-content.no-padding {
+    padding: 0 !important;
+}
+
+.page-view-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.internal-page-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    flex-grow: 1;
+}
+
+.internal-page-container.is-integrations {
+    max-width: 894px; /* Narrow layout per spec */
+    margin: 0 auto;
+    width: 100%;
+}
+
+.internal-page-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    width: 100%;
+}
+
+.generic-page-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    padding: 0;
+    min-height: 400px;
+}
+
+.placeholder-content {
+    text-align: center;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+}
+
+.home-greeting-container {
+    position: absolute;
+    bottom: calc(100% + 32px); /* Moved up by another 12px from 20px */
+    left: 2px; /* Set to left with 2px offset */
+    display: flex;
+    flex-direction: row; /* Normal icon-left, text-right alignment */
+    align-items: center;
+    gap: 10px; /* Decreased by 2px from 12px */
+    z-index: 20;
+}
+
+.home-main-workflow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex-grow: 1;
+    max-width: 736px; /* Increased by 24px from 712px */
+    margin: 0 auto;
+}
+
+.home-right-column {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.home-thinking-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 4px; /* Minor offset to align with text tokens */
 }
 
 .home-greeting {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 28px; /* Decreased by 4px per request */
+    font-size: 24px;
     font-weight: 500;
     color: var(--text-primary);
-    margin: 0 0 16px 0; /* 16px above composer */
-    letter-spacing: -0.02em;
-    text-align: center;
+    margin: 0;
+    text-align: left;
+    letter-spacing: -2px;
+    padding-left: 0;
+    line-height: 1.2;
+}
+
+.page-header-container.is-integrations {
+  width: 862px;
+  height: 34px;
+  padding: 4px 41px; /* Specs say 4px 41px padding for 862px width */
+}
+
+.page-main-title.is-integrations {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: normal;
+  color: #ECECEC;
 }
 
 .home-composer-wrapper {
     width: 100%;
     display: flex;
     justify-content: center;
-    margin-bottom: 12px; /* Reduced by another 8px per request (20-8) */
+    position: relative; /* Anchor for absolute greeting */
 }
 
 .home-suggestions-wrapper {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 32px;
-    align-items: center;
+    margin-top: -2px; /* Decreased top gap by 2px */
 }
 
 .home-suggestions-cards {
@@ -88,7 +180,7 @@
 
 .home-prompt-suggestions {
     width: 100%;
-    max-width: 664px; /* Decreased by 20px per request */
+    max-width: 736px; /* Compact industrial width - Updated +24px */
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -96,7 +188,7 @@
 
 .home-try-libra-label {
     font-family: 'Inter', sans-serif;
-    font-size: 16px;
+    font-size: 13px; /* Aligned with banner size */
     font-weight: 400;
     color: var(--text-tertiary); /* Grey 400 */
     margin: 0 0 16px 0;

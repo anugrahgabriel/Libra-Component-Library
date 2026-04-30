@@ -13,14 +13,10 @@
 
 /* Frame 987 - Header */
 .suggestions-header-v2 {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 0px 14px;
-  gap: 2px;
   width: 100%;
-  height: 24px;
+  height: 0; /* Removed empty header height to decrease top gap */
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .header-composer-state {
@@ -53,11 +49,11 @@
   font-family: 'Roboto', sans-serif;
   font-style: normal;
   font-weight: 500;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 13px; /* Aligned with banner size */
+  line-height: 18px;
   display: flex;
   align-items: center;
-  color: var(--text-muted); /* Dark mode default */
+  color: var(--text-tertiary); /* Aligned with row color */
 }
 
 /* Frame 965 - Suggestions Container */
@@ -66,23 +62,27 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 10px; /* Uniform 10px per reference spec */
+  padding: 10px 8px;                           /* L/R 8px aligned with greeting */
   gap: 8px;
-  width: 100%;
-  height: auto;
-  background: transparent;
-  border: 0.6px solid var(--border-subtle); /* Grey 750 */
-  border-radius: 18px;
+  width: 100%;                                   /* Full width per request */
+  max-width: 736px;                              /* Aligned with Composer - Updated +24px */
+  height: 188px;                                 /* Figma: 188px */
+  background: transparent;                       /* No background per request */
+  border: none;                                  /* No border per request */
+  border-radius: 24px;
+  position: relative;
 }
 
 /* Frame 972 */
 .suggestions-inner-list {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: flex-start;
   padding: 0px;
-  gap: 8px; /* Increased to 8px */
+  gap: 6px;                                      /* Figma: gap-6 */
   width: 100%;
+  height: 120px;
 }
 
 /* Composer States - Suggestion Row */
@@ -92,7 +92,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: 0px 2px; /* px-0.5 per reference spec */
+  padding: 0;                                    /* Decreased by 2px to 0 */
   gap: 12px;
   width: 100%;
   height: 34px; /* Increased by 2px */
@@ -103,12 +103,11 @@
 }
 
 .suggestion-row:hover {
-  background: var(--surface-secondary); /* Grey 800 token */
-  border-radius: 12px;
+  /* No hover background per request */
 }
 
 .suggestion-row:hover .suggestion-text {
-  color: var(--text-secondary); /* Grey 150 - Industrial standard */
+  color: #F4F5F5;                                /* Text-only hover effect */
 }
 
 /* content - Suggestion Content */
@@ -116,7 +115,7 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 6px;
+  padding: 6px 2px;                              /* Decreased L/R by 4px (6-4) */
   gap: 9px;
   width: 100%;
   height: 34px; /* Increased by 2px */
@@ -128,10 +127,11 @@
   font-style: normal;
   font-weight: 400;
   font-size: 14px;
-  line-height: 140%;
-  display: flex;
-  align-items: center;
-  color: var(--text-tertiary); /* Next lighter grey token (Grey 400) */
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  display: block;
+  color: var(--text-muted);
   width: 100%;
   white-space: nowrap;
   overflow: hidden;
@@ -141,32 +141,33 @@
 
 /* Divider & Vector line */
 .suggestion-divider {
-  width: calc(100% - 20px); /* Respect 10px side padding of rows */
-  margin: 0 10px;
+  width: 100%;                                   /* Full width per request */
+  margin: 0;
   height: 1px;
   display: flex;
   align-items: center;
 }
 
 .vector-line {
-  width: 100%;
+  width: 100%;                                   /* Full width */
   height: 0;
   border: none;
-  border-top: 0.8px solid var(--border-subtle); /* Grey 750 */
+  border-top: 0.8px solid #272A2A;               /* Figma: #272A2A */
+  transform: rotate(180deg);
 }
 
 /* COLOR OVERRIDES FOR LIGHT MODE */
 body.is-light-mode .try-libra-label {
-  color: var(--text-faint);
+  color: var(--text-muted); /* Next slight darker token */
 }
 
 body.is-light-mode .suggestions-container {
-  background: rgba(250, 250, 250, 0.36);
-  border: 0.6px solid var(--border-faint);
+  background: transparent;
+  border: none;
 }
 
 body.is-light-mode .suggestion-text {
-  color: var(--text-tertiary); /* Grey 600 */
+  color: var(--text-muted); /* Next slight darker token */
 }
 
 body.is-light-mode .vector-line {
@@ -174,8 +175,7 @@ body.is-light-mode .vector-line {
 }
 
 body.is-light-mode .suggestion-row:hover {
-  background: rgba(15, 15, 16, 0.02);
-  border-radius: 12px;
+  /* No hover background per request */
 }
 
 body.is-light-mode .suggestion-row:hover .suggestion-text {
@@ -200,12 +200,13 @@ body.is-light-mode .suggestion-row:hover .suggestion-text {
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 10px 12px; /* px-2.5 py-3 per reference */
+  padding: 6px 2px; /* Aligned with suggestion-content padding */
   gap: 4px;
   width: 100%;
-  height: auto;
+  height: 40px;
   box-sizing: border-box;
-  border-radius: 0 0 20px 20px; /* Bottom corners only per reference */
+  background: transparent;                       /* No background per request */
+  border-radius: 20px 20px 0 0;                  /* Updated to top corners for top position */
 }
 
 .banner-main-content {
@@ -257,15 +258,13 @@ body.is-light-mode .suggestion-row:hover .suggestion-text {
 .banner-promo-text {
   font-family: 'Inter', sans-serif;
   font-style: normal;
-  font-weight: 500; /* Medium */
-  font-size: 12px;
-  line-height: 16px;
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  color: var(--text-muted); /* Grey 500 */
-  white-space: normal;
+  font-weight: 500; /* Increased to next token */
+  font-size: 13px;
+  line-height: 18px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  display: block;
+  color: var(--text-faint); /* Darker in dark mode, lighter in light mode */
 }
 
 .banner-close-icon {
@@ -292,7 +291,7 @@ body.is-light-mode .banner-icon-frame {
 }
 
 body.is-light-mode .banner-promo-text {
-  color: var(--text-faint); /* Grey 400 - Next lighter color token */
+  color: var(--text-faint);
 }
 
 body.is-light-mode .banner-close-icon:hover {

@@ -1,88 +1,97 @@
-/* SidebarRow.css */
+/* ─────────────────────────────────────────────────────────────
+   Sidebar Row — Industrial Figma Spec
+   ───────────────────────────────────────────────────────────── */
 
+/* Base row — Primary nav variant */
 .sidebar-row-root {
-  box-sizing: border-box;
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 2px 4px 2px 4px;
-  gap: 6px;
-  width: 100%; /* Fill container so hover bg never clips */
+  padding: var(--spacing-none) var(--spacing-sm);
+  gap: var(--spacing-xs);
+  width: 100%;
   height: 30px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm-md);
   cursor: pointer;
-  transition: all 0.2s ease;
-  overflow: visible; /* Removed hidden — was clipping hover background */
+  transition: background 0.15s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   background: transparent;
-  outline: 0.8px solid transparent;
-  outline-offset: -0.8px;
+  box-sizing: border-box;
+  flex: none;
+  align-self: stretch;
+  padding-left: var(--spacing-xs);
 }
 
-/* state=isHovered */
-.sidebar-row-root:hover {
-  background: var(--surface-secondary);
+/* ── Interaction States ─────────────────────────────────── */
+.sidebar-row-root:hover,
+.sidebar-row-root.has-menu-open {
+  background: var(--background-secondary-subtle-hover);
 }
 
-/* state=isSelected */
 .sidebar-row-root.is-selected {
-  background: var(--surface-tertiary);
+  background: var(--background-secondary-bold-selected);
 }
 
-/* state=isMinimised */
-.sidebar-row-root.is-minimised {
-  width: 30px;
-  height: 30px;
-  justify-content: center;
-  padding: 0 5px; /* Center the 20px icon in 30px width */
+.sidebar-row-root.is-selected:hover {
+  background: var(--background-secondary-bold-selected-hovered);
 }
 
-.sidebar-row-inner {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  height: 12px; /* h-3 from spec */
-  gap: 8px;     /* Increased gap exactly as requested */
-  width: 100%;
-}
-
+/* ── menu icon — 16×16 container (updated from 28x28) ────── */
 .sidebar-row-icon-box {
+  width: 24px;
+  height: 24px;
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 20px;
-  height: 30px; /* Centered height */
-  color: var(--text-tertiary);
-  flex-shrink: 0;
-  transition: color 0.2s ease;
+  flex: none;
+  color: var(--content-secondary-default);
 }
 
+.sidebar-row-root.is-selected .sidebar-row-icon-box {
+  color: var(--content-secondary-selected);
+}
+
+/* ── Label — flex-grow fills remaining space ─────────────── */
 .sidebar-row-label {
-  font-family: 'Inter', sans-serif;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 14px;
+  font-family: var(--ds-font-system);
+  font-weight: var(--weight-medium);
+  font-size: var(--type-size-step-2);
   line-height: 20px;
-  letter-spacing: 0;
-  display: block; /* Required for ellipsis */
-  color: var(--text-tertiary);
+  letter-spacing: -0.01em;
+  flex: 1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: color 0.2s ease;
-  flex: 1;
+  color: var(--content-secondary-default);
 }
 
+.sidebar-row-root.is-selected .sidebar-row-label {
+  color: var(--content-secondary-selected);
+}
+
+.sidebar-row-root.is-muted .sidebar-row-label {
+  color: var(--content-secondary-muted);
+}
+
+/* ── options-horizontal ─────────────────────────────────── */
 .sidebar-row-more-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 20px;
   height: 20px;
-  color: var(--text-faint);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--action-icon-color);
+  background: var(--action-icon-bg);
   opacity: 0;
-  transition: opacity 0.2s, color 0.2s;
+  transition: opacity 0.15s ease, background 0.15s ease;
+  flex: none;
+  border-radius: 6px; /* radius-token-6px */
+}
+
+.sidebar-row-more-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .sidebar-row-root:hover .sidebar-row-more-btn {
@@ -90,33 +99,25 @@
 }
 
 .sidebar-row-more-btn:hover {
-  color: var(--text-tertiary);
+  background: var(--background-tertiary-subtle-hover);
+  color: var(--action-icon-hover-color);
 }
 
-.sidebar-row-root.is-selected .sidebar-row-label,
-.sidebar-row-root.is-selected .sidebar-row-icon-box {
-  color: var(--text-tertiary);
+.sidebar-row-more-btn:active,
+.sidebar-row-more-btn.is-active {
+  background: var(--background-secondary-bold-selected-hovered);
+  opacity: 1;
 }
 
-/* Light Mode Overrides */
-body.is-light-mode .sidebar-row-label,
-body.is-light-mode .sidebar-row-icon-box {
-  color: var(--text-tertiary);
+/* ── History / Thread List Variant ───────────────────────── */
+.sidebar-history-list .sidebar-row-root {
+  height: 30px;
+  padding: var(--spacing-none) var(--spacing-sm) var(--spacing-none) var(--spacing-sm);
 }
 
-body.is-light-mode .sidebar-row-root:hover {
-  background: rgba(255, 233, 221, 0.6); /* var(--red-50) at 60% opacity */
-}
-
-body.is-light-mode .sidebar-row-root.is-selected {
-  background: var(--red-50); /* Updated to lighter peach/cream background */
-}
-
-body.is-light-mode .sidebar-row-root.is-selected .sidebar-row-label,
-body.is-light-mode .sidebar-row-root.is-selected .sidebar-row-icon-box {
-  color: var(--orange-800); /* Deep rust text/icon for high contrast on var(--orange-100) */
-}
-
-body.is-light-mode .sidebar-row-more-btn {
-  color: var(--text-muted);
+/* ── Minimized State ─────────────────────────────────────── */
+.is-sidebar-minimized .sidebar-row-root {
+  width: 40px;
+  justify-content: center;
+  padding: var(--spacing-none);
 }
