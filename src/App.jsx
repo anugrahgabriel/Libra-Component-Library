@@ -261,28 +261,7 @@ const IconsShowcase = () => {
 };
 
 const SidebarRowShowcase = () => {
-  const [menuPos, setMenuPos] = useState(null);
-  
-  const handleMoreClick = (e) => {
-    e.stopPropagation();
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMenuPos({
-      x: rect.left - 174,
-      y: rect.top + (rect.height / 2) + 4
-    });
-  };
-
-  useEffect(() => {
-    const close = () => setMenuPos(null);
-    if (menuPos) {
-      window.addEventListener('click', close);
-      window.addEventListener('scroll', close, true);
-    }
-    return () => {
-      window.removeEventListener('click', close);
-      window.removeEventListener('scroll', close, true);
-    };
-  }, [menuPos]);
+  const [activeMenuId, setActiveMenuId] = useState(null);
 
   return (
     <div className="sidebar-row-showcase-container" style={{ display: 'flex', flexDirection: 'row', gap: '64px', width: '100%', maxWidth: '1100px', alignItems: 'flex-start' }}>
@@ -300,35 +279,59 @@ const SidebarRowShowcase = () => {
       {/* Column 2: History Threads */}
       <div className="showcase-section" style={{ flex: 1 }}>
         <h4 style={{ color: 'var(--text-tertiary)', fontSize: '16px', fontWeight: '400', marginBottom: '20px' }}>Conversation Threads</h4>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginBottom: '20px' }}>
-          <SidebarRow label="hi, what's up" showMore={true} onMoreClick={handleMoreClick} />
-          <SidebarRow label="improve home page" showMore={true} onMoreClick={handleMoreClick} />
-          <SidebarRow label="document summary" showMore={true} onMoreClick={handleMoreClick} />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginBottom: '20px', maxWidth: '238px' }}>
+          <SidebarRow 
+            label="hi, what's up" 
+            showMore={true} 
+            isMenuOpen={activeMenuId === 't1'}
+            onMenuToggle={(isOpen) => setActiveMenuId(isOpen ? 't1' : null)}
+          />
+          <SidebarRow 
+            label="improve home page" 
+            showMore={true} 
+            isMenuOpen={activeMenuId === 't2'}
+            onMenuToggle={(isOpen) => setActiveMenuId(isOpen ? 't2' : null)}
+          />
+          <SidebarRow 
+            label="document summary" 
+            showMore={true} 
+            isMenuOpen={activeMenuId === 't3'}
+            onMenuToggle={(isOpen) => setActiveMenuId(isOpen ? 't3' : null)}
+          />
         </div>
-        <CodeBox code={`<SidebarRow \n  label="Conversation Title" \n  showMore={true} \n  onMoreClick={handleMoreClick} \n/>`} />
+        <CodeBox code={`<SidebarRow \n  label="Conversation Title" \n  showMore={true} \n  isMenuOpen={isOpen} \n  onMenuToggle={setIsOpen} \n/>`} />
       </div>
 
       {/* Column 3: Context Actions */}
       <div className="showcase-section" style={{ flex: 1 }}>
         <h4 style={{ color: 'var(--text-tertiary)', fontSize: '16px', fontWeight: '400', marginBottom: '20px' }}>Action Controls</h4>
-        <div style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: '20px' }}>
-          <div className="history-dropdown-menu" style={{ position: 'relative' }}>
-            <div className="history-menu-item">
-              <Pencil size={14} className="menu-item-icon" />
-              <span>Rename</span>
+        <div style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: '20px', position: 'relative', height: '220px' }}>
+          <div className="thread-options-menu-root" style={{ position: 'relative', animation: 'none', width: '192px' }}>
+            <div className="thread-options-container">
+              <div className="options-items-list">
+                <div className="option-nav-item">
+                  <div className="option-item-icon-box"><Pencil size={16} /></div>
+                  <div className="option-item-content"><span className="option-item-label">Rename</span></div>
+                </div>
+                <div className="option-nav-item">
+                  <div className="option-item-icon-box"><ExternalLink size={16} /></div>
+                  <div className="option-item-content"><span className="option-item-label">Open in New Tab</span></div>
+                </div>
+                <div className="option-nav-item is-danger">
+                  <div className="option-item-icon-box"><Trash2 size={16} /></div>
+                  <div className="option-item-content"><span className="option-item-label">Move to Trash</span></div>
+                </div>
+                <div className="option-divider-item" />
+                <div className="option-metadata-section">
+                  <div className="metadata-line is-caption">Last edited by Gabriel</div>
+                  <div className="metadata-line is-caption">Apr 17, 2026, 3:22 AM</div>
+                </div>
+              </div>
             </div>
-            <div className="history-menu-item">
-              <Trash2 size={14} className="menu-item-icon" />
-              <span>Delete</span>
-            </div>
-            <div className="history-menu-divider" />
-            <div className="history-menu-footer">Last updated just now</div>
           </div>
         </div>
-        <CodeBox code={`<SidebarRow \n  label="Delete" \n  icon={<Trash2 size={14} />} \n/>`} />
+        <CodeBox code={`<ThreadOptionsMenu \n  onClose={close} \n  anchorRect={rect} \n/>`} />
       </div>
-
-      <HistoryMenu position={menuPos} onClose={() => setMenuPos(null)} />
     </div>
   );
 };

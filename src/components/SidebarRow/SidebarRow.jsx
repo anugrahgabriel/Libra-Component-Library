@@ -21,7 +21,8 @@ export default function SidebarRow({
 
   useEffect(() => {
     function handleClickOutside(event) {
-      if (menuRef.current && !menuRef.current.contains(event.target)) {
+      const isInsideMenu = event.target.closest('.thread-options-menu-root');
+      if (menuRef.current && !menuRef.current.contains(event.target) && !isInsideMenu) {
         if (isMenuOpen) onMenuToggle(false);
       }
     }
